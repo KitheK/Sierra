@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_light">
+
+    <!-- Header -->
+    <LinearLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="16.dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/btn_close"
+            android:layout_width="40.dp"
+            android:layout_height="40.dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_close"
+            app:tint="@color/black" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Sierra"
+            android:textColor="@color/primary"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <View
+            android:layout_width="40.dp"
+            android:layout_height="40.dp" />
+    </LinearLayout>
+
+    <!-- Content -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24.dp"
+        app:layout_constraintBottom_toTopOf="@+id/footer_btns"
+        app:layout_constraintTop_toBottomOf="@+id/header">
+
+        <FrameLayout
+            android:layout_width="280.dp"
+            android:layout_height="280.dp">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_circle"
+                android:backgroundTint="#0D2C5926" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="200.dp"
+                android:layout_height="200.dp"
+                android:layout_gravity="center"
+                app:cardCornerRadius="24.dp"
+                app:cardElevation="8.dp">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="#E0E4E0">
+
+                    <View
+                        android:layout_width="48.dp"
+                        android:layout_height="48.dp"
+                        android:layout_centerInParent="true"
+                        android:background="@drawable/bg_circle"
+                        android:backgroundTint="@color/primary" />
+
+                    <ImageView
+                        android:layout_width="24.dp"
+                        android:layout_height="24.dp"
+                        android:layout_centerInParent="true"
+                        android:src="@drawable/ic_location"
+                        app:tint="@color/white" />
+                </RelativeLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32.dp"
+            android:text="Find your way"
+            android:textColor="@color/primary"
+            android:textSize="32sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12.dp"
+            android:gravity="center"
+            android:text="Enable location services to see routes near you and record your activities accurately."
+            android:textColor="@color/slate_500"
+            android:textSize="16sp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32.dp"
+            android:background="@drawable/bg_indicator"
+            android:backgroundTint="#0D2C5926"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16.dp"
+            android:paddingVertical="8.dp">
+
+            <ImageView
+                android:layout_width="18.dp"
+                android:layout_height="18.dp"
+                android:src="@drawable/ic_verified"
+                app:tint="@color/primary" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8.dp"
+                android:text="Your data is secure and never sold"
+                android:textColor="@color/primary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Footer -->
+    <LinearLayout
+        android:id="@+id/footer_btns"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24.dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_enable"
+            android:layout_width="match_parent"
+            android:layout_height="56.dp"
+            android:text="Enable Location"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:cornerRadius="12.dp"
+            app:icon="@drawable/ic_near_me"
+            app:iconGravity="textStart" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_not_now"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="56.dp"
+            android:layout_marginTop="12.dp"
+            android:text="Not Now"
+            android:textAllCaps="false"
+            android:textColor="@color/primary"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:cornerRadius="12.dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16.dp"
+            android:gravity="center"
+            android:letterSpacing="0.2"
+            android:text="MOUNTAIN SAFETY FIRST • SIERRA APP"
+            android:textColor="@color/slate_400"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
