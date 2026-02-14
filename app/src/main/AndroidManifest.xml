@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:allowBackup="true"
         android:icon="@drawable/ic_launcher_base"
@@ -18,11 +22,8 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".InterestsActivity" />
-        <activity android:name=".LocationPermissionActivity" />
-        <activity android:name=".CreateRouteActivity" />
-        <activity android:name=".RouteDetailsActivity" />
-        <activity android:name=".RecordingActivity" />
+        <activity android:name=".ui.onboarding.InterestsActivity" />
+        <activity android:name=".ui.onboarding.LocationPermissionActivity" />
 
     </application>
 

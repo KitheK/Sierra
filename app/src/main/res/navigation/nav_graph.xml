@@ -7,30 +7,44 @@
 
     <fragment
         android:id="@+id/navigation_home"
-        android:name="com.example.sierra.HomeFragment"
+        android:name="com.example.sierra.ui.home.HomeFragment"
         android:label="Home"
         tools:layout="@layout/fragment_home" />
 
     <fragment
         android:id="@+id/navigation_routes"
-        android:name="com.example.sierra.RoutesFragment"
-        android:label="Routes" />
+        android:name="com.example.sierra.ui.create.CreateRouteFragment"
+        android:label="Routes"
+        tools:layout="@layout/activity_create_route" />
 
     <fragment
         android:id="@+id/navigation_record"
-        android:name="com.example.sierra.RecordFragment"
-        android:label="Record" />
+        android:name="com.example.sierra.ui.record.RecordActivityFragment"
+        android:label="Record"
+        tools:layout="@layout/activity_recording" />
 
     <fragment
         android:id="@+id/navigation_community"
-        android:name="com.example.sierra.CommunityFragment"
+        android:name="com.example.sierra.ui.community.CommunityFragment"
         android:label="Community"
         tools:layout="@layout/fragment_community" />
 
     <fragment
         android:id="@+id/navigation_profile"
-        android:name="com.example.sierra.SettingsFragment"
+        android:name="com.example.sierra.ui.profile.ProfileFragment"
         android:label="Profile"
         tools:layout="@layout/fragment_settings" />
+
+    <fragment
+        android:id="@+id/navigation_settings"
+        android:name="com.example.sierra.ui.settings.SettingsFragment"
+        android:label="Settings"
+        tools:layout="@layout/fragment_settings" />
+
+    <fragment
+        android:id="@+id/navigation_route_details"
+        android:name="com.example.sierra.ui.details.RouteDetailsFragment"
+        android:label="Route Details"
+        tools:layout="@layout/activity_route_details" />
 
 </navigation>

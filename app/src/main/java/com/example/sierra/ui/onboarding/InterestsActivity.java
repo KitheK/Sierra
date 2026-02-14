@@ -1,4 +1,5 @@
-package com.example.sierra;
+package com.example.sierra.ui.onboarding;
+import com.example.sierra.R;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
