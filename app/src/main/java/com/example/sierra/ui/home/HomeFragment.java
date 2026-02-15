@@ -9,12 +9,15 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.sierra.viewmodel.HomeViewModel;
+import com.example.sierra.data.model.Route;
 
-public class HomeFragment extends Fragment {
+public class HomeFragment extends Fragment implements HomeAdapter.OnRouteClickListener {
     private HomeViewModel viewModel;
+    private HomeAdapter adapter;
 
     @Nullable
     @Override
@@ -24,6 +27,8 @@ public class HomeFragment extends Fragment {
 
         RecyclerView rv = view.findViewById(R.id.rv_recommended);
         rv.setLayoutManager(new LinearLayoutManager(getContext()));
+        adapter = new HomeAdapter(this);
+        rv.setAdapter(adapter);
 
         return view;
     }
@@ -32,7 +37,16 @@ public class HomeFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         viewModel.getRecommendedRoutes().observe(getViewLifecycleOwner(), routes -> {
-            // Update adapter with routes
+            if (routes != null) {
+                adapter.setRoutes(routes);
+            }
         });
+    }
+
+    @Override
+    public void onRouteClick(Route route) {
+        HomeFragmentDirections.ActionHomeToDetails action =
+                HomeFragmentDirections.actionHomeToDetails(route.getId());
+        Navigation.findNavController(getView()).navigate(action);
     }
 }

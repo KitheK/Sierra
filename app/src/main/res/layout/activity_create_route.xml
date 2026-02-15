@@ -24,8 +24,12 @@
     <!-- Map Area -->
     <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="#E0E4E0">
+        android:layout_height="match_parent">
+
+        <com.google.android.gms.maps.MapView
+            android:id="@+id/map_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
 
         <!-- Floating Stats -->
         <LinearLayout
@@ -58,9 +62,10 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tv_create_distance"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="4.2 km"
+                        android:text="0.0 km"
                         android:textColor="@color/primary"
                         android:textSize="20sp"
                         android:textStyle="bold" />
@@ -89,6 +94,7 @@
                     android:orientation="vertical">
 
                     <ImageButton
+                        android:id="@+id/btn_undo"
                         android:layout_width="48.dp"
                         android:layout_height="48.dp"
                         android:background="?attr/selectableItemBackground"
@@ -101,6 +107,7 @@
                         android:background="#1A2C5926" />
 
                     <ImageButton
+                        android:id="@+id/btn_auto_generate"
                         android:layout_width="48.dp"
                         android:layout_height="48.dp"
                         android:background="?attr/selectableItemBackground"

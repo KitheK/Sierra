@@ -1,17 +1,20 @@
 package com.example.sierra.viewmodel;
 
+import android.app.Application;
+import androidx.annotation.NonNull;
+import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
-import androidx.lifecycle.ViewModel;
 import com.example.sierra.data.model.Route;
 import com.example.sierra.data.repository.RouteRepository;
 import java.util.List;
 
-public class HomeViewModel extends ViewModel {
+public class HomeViewModel extends AndroidViewModel {
     private LiveData<List<Route>> recommendedRoutes;
     private RouteRepository repository;
 
-    public HomeViewModel() {
-        repository = RouteRepository.getInstance();
+    public HomeViewModel(@NonNull Application application) {
+        super(application);
+        repository = RouteRepository.getInstance(application);
         recommendedRoutes = repository.getRecommendedRoutes();
     }
 

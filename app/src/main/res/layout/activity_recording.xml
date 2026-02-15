@@ -9,9 +9,13 @@
         android:id="@+id/map_header"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:background="#E0E4E0"
         app:layout_constraintHeight_percent="0.45"
         app:layout_constraintTop_toTopOf="parent">
+
+        <com.google.android.gms.maps.MapView
+            android:id="@+id/map_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -81,10 +85,11 @@
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/tv_duration"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="00:42:15"
+            android:text="00:00:00"
             android:textColor="@color/black"
             android:textSize="48sp"
             android:fontFamily="sans-serif-black" />
@@ -114,9 +119,10 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tv_distance"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="5.20"
+                    android:text="0.00"
                     android:textColor="@color/black"
                     android:textSize="24sp"
                     android:textStyle="bold" />
@@ -143,7 +149,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="5'12\""
+                    android:text="5'12&quot;"
                     android:textColor="@color/black"
                     android:textSize="24sp"
                     android:textStyle="bold" />
@@ -156,6 +162,7 @@
             android:layout_weight="1" />
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/btn_toggle_recording"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"

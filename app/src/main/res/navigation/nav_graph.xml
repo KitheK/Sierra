@@ -9,7 +9,11 @@
         android:id="@+id/navigation_home"
         android:name="com.example.sierra.ui.home.HomeFragment"
         android:label="Home"
-        tools:layout="@layout/fragment_home" />
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_home_to_details"
+            app:destination="@id/navigation_route_details" />
+    </fragment>
 
     <fragment
         android:id="@+id/navigation_routes"
@@ -45,6 +49,10 @@
         android:id="@+id/navigation_route_details"
         android:name="com.example.sierra.ui.details.RouteDetailsFragment"
         android:label="Route Details"
-        tools:layout="@layout/activity_route_details" />
+        tools:layout="@layout/activity_route_details">
+        <argument
+            android:name="routeId"
+            app:argType="string" />
+    </fragment>
 
 </navigation>
