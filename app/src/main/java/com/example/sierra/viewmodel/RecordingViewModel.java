@@ -82,6 +82,7 @@ public class RecordingViewModel extends AndroidViewModel {
         activity.endTime = System.currentTimeMillis();
 
         activityRepository.insert(activity, id -> {
+            userRepository.incrementRouteCount(1);
             userRepository.addDistance(1, distanceMeters / 1000.0);
         });
     }

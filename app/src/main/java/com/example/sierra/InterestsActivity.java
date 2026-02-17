@@ -10,119 +10,126 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
-import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.button.MaterialButton;
 import java.util.ArrayList;
 import java.util.List;
 
 public class InterestsActivity extends AppCompatActivity {
+
+    private List<Interest> interests;
+    private InterestsAdapter adapter;
+    private List<String> selectedInterests = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_interests);
 
-        RecyclerView rvInterests = findViewById(R.id.rv_interests);
-        rvInterests.setLayoutManager(new LinearLayoutManager(this));
+        setupInterests();
+        setupRecyclerView();
+        setupButtons();
+    }
 
-        List<Interest> interests = new ArrayList<>();
-        interests.add(new Interest("Running", R.drawable.ic_run, true));
-        interests.add(new Interest("Hiking", R.drawable.ic_hiking, true));
-        interests.add(new Interest("Cycling", R.drawable.ic_bike, false));
-        interests.add(new Interest("Nature", R.drawable.ic_nature, false));
+    private void setupInterests() {
+        interests = new ArrayList<>();
+        interests.add(new Interest("Hiking", R.drawable.ic_hiking));
+        interests.add(new Interest("Cycling", R.drawable.ic_bike));
+        interests.add(new Interest("Running", R.drawable.ic_run));
+        interests.add(new Interest("Camping", R.drawable.ic_nature));
+        interests.add(new Interest("Photography", R.drawable.ic_generic));
+        interests.add(new Interest("Bird Watching", R.drawable.ic_generic));
+        interests.add(new Interest("Rock Climbing", R.drawable.ic_generic));
+        interests.add(new Interest("Kayaking", R.drawable.ic_generic));
+        interests.add(new Interest("Fishing", R.drawable.ic_generic));
+        interests.add(new Interest("Trail Running", R.drawable.ic_run));
+        interests.add(new Interest("Mountain Biking", R.drawable.ic_bike));
+        interests.add(new Interest("Backpacking", R.drawable.ic_hiking));
+    }
 
-        InterestsAdapter adapter = new InterestsAdapter(interests);
-        rvInterests.setAdapter(adapter);
+    private void setupRecyclerView() {
+        RecyclerView rv = findViewById(R.id.rv_interests);
+        rv.setLayoutManager(new GridLayoutManager(this, 3));
+        adapter = new InterestsAdapter();
+        rv.setAdapter(adapter);
+    }
 
-        findViewById(R.id.btn_back).setOnClickListener(v -> finish());
+    private void setupButtons() {
+        MaterialButton btnContinue = findViewById(R.id.btn_continue);
+        TextView btnSkip = findViewById(R.id.btn_skip);
 
-        findViewById(R.id.btn_continue).setOnClickListener(v -> {
-            StringBuilder selected = new StringBuilder();
-            for (Interest interest : interests) {
-                if (interest.isSelected) {
-                    if (selected.length() > 0) selected.append(",");
-                    selected.append(interest.name);
-                }
-            }
-
-            SharedPreferences prefs = getSharedPreferences("sierra_prefs", MODE_PRIVATE);
-            prefs.edit().putString("interests", selected.toString()).apply();
-
-            startActivity(new Intent(this, LocationPermissionActivity.class));
+        btnContinue.setOnClickListener(v -> {
+            saveInterests();
+            navigateToLocationPermission();
         });
 
-        findViewById(R.id.btn_skip).setOnClickListener(v -> {
-            startActivity(new Intent(this, LocationPermissionActivity.class));
-        });
+        btnSkip.setOnClickListener(v -> navigateToLocationPermission());
+    }
+
+    private void saveInterests() {
+        SharedPreferences prefs = getSharedPreferences("sierra_prefs", MODE_PRIVATE);
+        prefs.edit().putStringSet("user_interests", new java.util.HashSet<>(selectedInterests)).apply();
+    }
+
+    private void navigateToLocationPermission() {
+        Intent intent = new Intent(this, LocationPermissionActivity.class);
+        startActivity(intent);
+        finish();
     }
 
     static class Interest {
         String name;
         int iconRes;
-        boolean isSelected;
+        boolean isSelected = false;
 
-        Interest(String name, int iconRes, boolean isSelected) {
+        Interest(String name, int iconRes) {
             this.name = name;
             this.iconRes = iconRes;
-            this.isSelected = isSelected;
         }
     }
 
     class InterestsAdapter extends RecyclerView.Adapter<InterestsAdapter.ViewHolder> {
-        List<Interest> items;
-
-        InterestsAdapter(List<Interest> items) {
-            this.items = items;
-        }
-
         @NonNull
         @Override
         public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_interest, parent, false);
+            View view = LayoutInflater.from(parent.getContext())
+                    .inflate(R.layout.item_interest, parent, false);
             return new ViewHolder(view);
         }
 
         @Override
         public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
-            Interest item = items.get(position);
-            holder.name.setText(item.name);
-            holder.icon.setImageResource(item.iconRes);
-
-            if (item.isSelected) {
-                holder.card.setStrokeColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.primary));
-                holder.card.setCardBackgroundColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.primary_light));
-                holder.checkIcon.setVisibility(View.VISIBLE);
-            } else {
-                holder.card.setStrokeColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.slate_400));
-                holder.card.setCardBackgroundColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.white));
-                holder.checkIcon.setVisibility(View.GONE);
-            }
+            Interest interest = interests.get(position);
+            holder.tvName.setText(interest.name);
+            holder.ivIcon.setImageResource(interest.iconRes);
+            holder.itemView.setSelected(interest.isSelected);
+            holder.itemView.setAlpha(interest.isSelected ? 1.0f : 0.6f);
 
             holder.itemView.setOnClickListener(v -> {
-                item.isSelected = !item.isSelected;
+                interest.isSelected = !interest.isSelected;
+                if (interest.isSelected) {
+                    selectedInterests.add(interest.name);
+                } else {
+                    selectedInterests.remove(interest.name);
+                }
                 notifyItemChanged(position);
             });
         }
 
         @Override
         public int getItemCount() {
-            return items.size();
+            return interests.size();
         }
 
         class ViewHolder extends RecyclerView.ViewHolder {
-            TextView name;
-            ImageView icon;
-            ImageView checkIcon;
-            MaterialCardView card;
+            ImageView ivIcon;
+            TextView tvName;
 
-            ViewHolder(View view) {
-                super(view);
-                name = view.findViewById(R.id.interest_name);
-                icon = view.findViewById(R.id.interest_icon);
-                checkIcon = view.findViewById(R.id.check_icon);
-                card = view.findViewById(R.id.interest_card);
+            ViewHolder(View v) {
+                super(v);
+                ivIcon = v.findViewById(R.id.iv_icon);
+                tvName = v.findViewById(R.id.tv_name);
             }
         }
     }

@@ -33,7 +33,7 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.ViewHolder> 
         holder.tvName.setText(event.name);
         holder.tvLocation.setText(event.location);
         holder.tvMonth.setText(event.month);
-        holder.tvDay.setText(String.valueOf(event.day));
+        holder.tvDay.setText(event.day);
 
         holder.btnJoin.setOnClickListener(v ->
                 Toast.makeText(v.getContext(), "Joined " + event.name, Toast.LENGTH_SHORT).show());

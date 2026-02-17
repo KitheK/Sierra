@@ -4,9 +4,9 @@ public class Event {
     public String name;
     public String location;
     public String month;
-    public int day;
+    public String day;
 
-    public Event(String name, String location, String month, int day) {
+    public Event(String name, String location, String month, String day) {
         this.name = name;
         this.location = location;
         this.month = month;

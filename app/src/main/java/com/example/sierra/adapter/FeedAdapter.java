@@ -32,8 +32,8 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.ViewHolder> {
 
         holder.tvUserName.setText(post.userName);
         holder.tvPostInfo.setText(post.timeAgo + " • " + post.trailName);
-        holder.tvDistance.setText(String.format("%.1f mi", post.distanceMiles));
-        holder.tvElevation.setText(post.elevationFt + " ft");
+        holder.tvDistance.setText(post.distance);
+        holder.tvElevation.setText(post.elevation);
         holder.tvTime.setText(post.duration);
         holder.tvLikes.setText("♥ " + post.likes);
         holder.tvComments.setText("💬 " + post.comments);
