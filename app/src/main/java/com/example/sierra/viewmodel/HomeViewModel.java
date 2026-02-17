@@ -16,6 +16,9 @@ public class HomeViewModel extends AndroidViewModel {
         super(application);
         repository = RouteRepository.getInstance(application);
         recommendedRoutes = repository.getRecommendedRoutes();
+
+        // Pre-populate for demonstration if it might be empty
+        repository.insertDummyData();
     }
 
     public LiveData<List<Route>> getRecommendedRoutes() {

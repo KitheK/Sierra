@@ -20,18 +20,20 @@ import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.MapView;
 import com.google.android.gms.maps.OnMapReadyCallback;
 import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.Polyline;
 import com.google.android.gms.maps.model.PolylineOptions;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.TimeUnit;
 
 public class RecordActivityFragment extends Fragment implements OnMapReadyCallback {
     private RecordViewModel viewModel;
     private MapView mapView;
     private GoogleMap map;
+    private Polyline polyline;
     private FloatingActionButton btnToggle;
-    private TextView tvDistance;
-    private TextView tvDuration;
+    private TextView tvDistance, tvDuration, tvSpeed, tvElevation;
 
     @Nullable
     @Override
@@ -43,13 +45,22 @@ public class RecordActivityFragment extends Fragment implements OnMapReadyCallba
         btnToggle = view.findViewById(R.id.btn_toggle_recording);
         tvDistance = view.findViewById(R.id.tv_distance);
         tvDuration = view.findViewById(R.id.tv_duration);
+        tvSpeed = view.findViewById(R.id.tv_speed);
+        tvElevation = view.findViewById(R.id.tv_elevation);
 
         mapView.onCreate(savedInstanceState);
         mapView.getMapAsync(this);
 
         btnToggle.setOnClickListener(v -> toggleTracking());
+        view.findViewById(R.id.btn_my_location).setOnClickListener(v -> centerMapOnUser());
 
         return view;
+    }
+
+    private void centerMapOnUser() {
+        if (map != null && viewModel.pathPoints.getValue() != null && !viewModel.pathPoints.getValue().isEmpty()) {
+            moveCameraToUser(viewModel.pathPoints.getValue().get(viewModel.pathPoints.getValue().size() - 1));
+        }
     }
 
     private void toggleTracking() {
@@ -63,6 +74,11 @@ public class RecordActivityFragment extends Fragment implements OnMapReadyCallba
     @Override
     public void onMapReady(@NonNull GoogleMap googleMap) {
         map = googleMap;
+        try {
+            map.setMyLocationEnabled(true);
+        } catch (SecurityException e) {
+            e.printStackTrace();
+        }
         subscribeToObservers();
     }
 
@@ -72,64 +88,67 @@ public class RecordActivityFragment extends Fragment implements OnMapReadyCallba
         });
 
         viewModel.pathPoints.observe(getViewLifecycleOwner(), pathPoints -> {
-            addLatestPolyline(pathPoints);
-            moveCameraToUser(pathPoints);
+            updatePolyline(pathPoints);
+            if (!pathPoints.isEmpty()) {
+                moveCameraToUser(pathPoints.get(pathPoints.size() - 1));
+            }
         });
 
         viewModel.distanceInMeters.observe(getViewLifecycleOwner(), distance -> {
-            double km = distance / 1000.0;
-            tvDistance.setText(String.format(Locale.getDefault(), "%.2f", km));
+            tvDistance.setText(String.format(Locale.getDefault(), "%.2f", distance / 1000.0));
         });
 
-        viewModel.getDuration().observe(getViewLifecycleOwner(), duration -> {
-            tvDuration.setText(duration);
+        viewModel.timeRunInSeconds.observe(getViewLifecycleOwner(), seconds -> {
+            tvDuration.setText(getFormattedTime(seconds));
         });
+
+        viewModel.currentSpeed.observe(getViewLifecycleOwner(), speed -> {
+            // Convert m/s to km/h
+            tvSpeed.setText(String.format(Locale.getDefault(), "%.1f", speed * 3.6));
+        });
+
+        viewModel.currentElevation.observe(getViewLifecycleOwner(), elevation -> {
+            tvElevation.setText(String.format(Locale.getDefault(), "%.0f", elevation));
+        });
+    }
+
+    private String getFormattedTime(long seconds) {
+        long hours = TimeUnit.SECONDS.toHours(seconds);
+        long minutes = TimeUnit.SECONDS.toMinutes(seconds) % 60;
+        long secs = seconds % 60;
+        return String.format(Locale.getDefault(), "%02d:%02d:%02d", hours, minutes, secs);
     }
 
     private void updateTrackingButton(boolean isTracking) {
         if (isTracking) {
-            btnToggle.setImageResource(R.drawable.ic_close); // Should be a pause/stop icon
+            btnToggle.setImageResource(R.drawable.ic_close);
         } else {
             btnToggle.setImageResource(R.drawable.ic_run);
         }
     }
 
-    private void addLatestPolyline(List<LatLng> pathPoints) {
-        if (map != null && pathPoints.size() > 1) {
-            PolylineOptions polylineOptions = new PolylineOptions()
+    private void updatePolyline(List<LatLng> pathPoints) {
+        if (map == null) return;
+        if (polyline != null) polyline.remove();
+
+        if (pathPoints.size() > 1) {
+            polyline = map.addPolyline(new PolylineOptions()
+                    .addAll(pathPoints)
                     .color(Color.RED)
-                    .width(10f)
-                    .addAll(pathPoints);
-            map.addPolyline(polylineOptions);
+                    .width(12f));
         }
     }
 
-    private void moveCameraToUser(List<LatLng> pathPoints) {
-        if (map != null && !pathPoints.isEmpty()) {
-            map.animateCamera(CameraUpdateFactory.newLatLngZoom(pathPoints.get(pathPoints.size() - 1), 15f));
+    private void moveCameraToUser(LatLng location) {
+        if (map != null) {
+            map.animateCamera(CameraUpdateFactory.newLatLngZoom(location, 17f));
         }
     }
 
-    @Override
-    public void onResume() {
-        super.onResume();
-        mapView.onResume();
-    }
-
-    @Override
-    public void onPause() {
-        super.onPause();
-        mapView.onPause();
-    }
-
-    @Override
-    public void onDestroy() {
-        super.onDestroy();
-        mapView.onDestroy();
-    }
-
-    @Override
-    public void onSaveInstanceState(@NonNull Bundle outState) {
+    @Override public void onResume() { super.onResume(); mapView.onResume(); }
+    @Override public void onPause() { super.onPause(); mapView.onPause(); }
+    @Override public void onDestroy() { super.onDestroy(); mapView.onDestroy(); }
+    @Override public void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         mapView.onSaveInstanceState(outState);
     }

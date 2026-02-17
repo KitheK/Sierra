@@ -57,7 +57,20 @@ public class CreateRouteFragment extends Fragment implements OnMapReadyCallback 
             Toast.makeText(getContext(), "Route Saved", Toast.LENGTH_SHORT).show();
         });
 
+        view.findViewById(R.id.btn_create_my_location).setOnClickListener(v -> centerMapOnUser());
+
         return view;
+    }
+
+    private void centerMapOnUser() {
+        if (map != null) {
+            // Simplified: just enable my location and move camera if possible
+            try {
+                map.setMyLocationEnabled(true);
+            } catch (SecurityException e) {
+                e.printStackTrace();
+            }
+        }
     }
 
     @Override

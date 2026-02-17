@@ -30,28 +30,30 @@ public class CreateRouteViewModel extends AndroidViewModel {
     public void addPoint(LatLng point) {
         List<LatLng> currentPoints = points.getValue();
         if (currentPoints != null) {
-            if (!currentPoints.isEmpty()) {
-                LatLng lastPoint = currentPoints.get(currentPoints.size() - 1);
+            List<LatLng> newPoints = new ArrayList<>(currentPoints);
+            if (!newPoints.isEmpty()) {
+                LatLng lastPoint = newPoints.get(newPoints.size() - 1);
                 double dist = calculateDistance(lastPoint, point);
                 totalDistance.setValue(totalDistance.getValue() + dist);
             }
-            currentPoints.add(point);
-            points.setValue(currentPoints);
+            newPoints.add(point);
+            points.setValue(newPoints);
         }
     }
 
     public void undo() {
         List<LatLng> currentPoints = points.getValue();
         if (currentPoints != null && !currentPoints.isEmpty()) {
-            LatLng removedPoint = currentPoints.remove(currentPoints.size() - 1);
-            if (!currentPoints.isEmpty()) {
-                LatLng lastPoint = currentPoints.get(currentPoints.size() - 1);
+            List<LatLng> newPoints = new ArrayList<>(currentPoints);
+            LatLng removedPoint = newPoints.remove(newPoints.size() - 1);
+            if (!newPoints.isEmpty()) {
+                LatLng lastPoint = newPoints.get(newPoints.size() - 1);
                 double dist = calculateDistance(lastPoint, removedPoint);
                 totalDistance.setValue(Math.max(0.0, totalDistance.getValue() - dist));
             } else {
                 totalDistance.setValue(0.0);
             }
-            points.setValue(currentPoints);
+            points.setValue(newPoints);
         }
     }
 

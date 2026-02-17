@@ -1,6 +1,7 @@
 package com.example.sierra.ui.onboarding;
 import com.example.sierra.R;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -37,7 +38,8 @@ public class InterestsActivity extends AppCompatActivity {
 
         findViewById(R.id.btn_back).setOnClickListener(v -> finish());
         findViewById(R.id.btn_continue).setOnClickListener(v -> {
-            // Navigate to next
+            startActivity(new Intent(this, LocationPermissionActivity.class));
+            finish();
         });
     }
 

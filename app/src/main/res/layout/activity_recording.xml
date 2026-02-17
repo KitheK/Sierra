@@ -23,6 +23,7 @@
             android:padding="16.dp">
 
             <ImageButton
+                android:id="@+id/btn_settings"
                 android:layout_width="40.dp"
                 android:layout_height="40.dp"
                 android:background="@drawable/bg_circle"
@@ -56,11 +57,12 @@
             </LinearLayout>
 
             <ImageButton
+                android:id="@+id/btn_my_location"
                 android:layout_width="40.dp"
                 android:layout_height="40.dp"
                 android:layout_alignParentEnd="true"
                 android:background="@drawable/bg_circle"
-                android:src="@drawable/ic_generic"
+                android:src="@drawable/ic_location"
                 app:tint="@color/primary" />
         </RelativeLayout>
     </FrameLayout>
@@ -98,7 +100,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="32.dp"
-            android:columnCount="2">
+            android:columnCount="2"
+            android:rowCount="2">
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -123,6 +126,63 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0.00"
+                    android:textColor="@color/black"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_marginStart="8.dp"
+                android:background="@drawable/bg_input"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="20.dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SPEED (KM/H)"
+                    android:textColor="#992C5926"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_speed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0.0"
+                    android:textColor="@color/black"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_marginTop="8.dp"
+                android:layout_marginEnd="8.dp"
+                android:background="@drawable/bg_input"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="20.dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ELEVATION (M)"
+                    android:textColor="#992C5926"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_elevation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0"
                     android:textColor="@color/black"
                     android:textSize="24sp"
                     android:textStyle="bold" />

@@ -9,6 +9,7 @@ import android.app.Service;
 import android.content.Intent;
 import android.location.Location;
 import android.os.Build;
+import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
 import androidx.annotation.Nullable;
@@ -35,9 +36,15 @@ public class TrackingService extends Service {
     public static MutableLiveData<Boolean> isTracking = new MutableLiveData<>(false);
     public static MutableLiveData<List<LatLng>> pathPoints = new MutableLiveData<>(new ArrayList<>());
     public static MutableLiveData<Double> distanceInMeters = new MutableLiveData<>(0.0);
+    public static MutableLiveData<Long> timeRunInSeconds = new MutableLiveData<>(0L);
+    public static MutableLiveData<Float> currentSpeed = new MutableLiveData<>(0.0f);
+    public static MutableLiveData<Double> currentElevation = new MutableLiveData<>(0.0);
 
     private FusedLocationProviderClient fusedLocationProviderClient;
     private Location lastLocation = null;
+
+    private final Handler timerHandler = new Handler(Looper.getMainLooper());
+    private Runnable timerRunnable;
 
     @Override
     public void onCreate() {
@@ -80,6 +87,21 @@ public class TrackingService extends Service {
 
         startForeground(NOTIFICATION_ID, notificationBuilder.build());
         startLocationUpdates();
+        startTimer();
+    }
+
+    private void startTimer() {
+        timerRunnable = new Runnable() {
+            @Override
+            public void run() {
+                if (isTracking.getValue()) {
+                    Long current = timeRunInSeconds.getValue();
+                    timeRunInSeconds.postValue(current + 1);
+                    timerHandler.postDelayed(this, 1000L);
+                }
+            }
+        };
+        timerHandler.postDelayed(timerRunnable, 1000L);
     }
 
     @SuppressLint("MissingPermission")
@@ -119,6 +141,12 @@ public class TrackingService extends Service {
             float distance = lastLocation.distanceTo(location);
             distanceInMeters.postValue(distanceInMeters.getValue() + distance);
         }
+
+        currentSpeed.postValue(location.getSpeed());
+        if (location.hasAltitude()) {
+            currentElevation.postValue(location.getAltitude());
+        }
+
         lastLocation = location;
     }
 
@@ -127,6 +155,11 @@ public class TrackingService extends Service {
         fusedLocationProviderClient.removeLocationUpdates(locationCallback);
         stopForeground(STOP_FOREGROUND_REMOVE);
         stopSelf();
+
+        // Reset stats for next run
+        timeRunInSeconds.postValue(0L);
+        distanceInMeters.postValue(0.0);
+        pathPoints.postValue(new ArrayList<>());
     }
 
     private void createNotificationChannel(NotificationManager notificationManager) {

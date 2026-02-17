@@ -15,14 +15,13 @@ public class RecordViewModel extends AndroidViewModel {
     public LiveData<Boolean> isTracking = TrackingService.isTracking;
     public LiveData<List<LatLng>> pathPoints = TrackingService.pathPoints;
     public LiveData<Double> distanceInMeters = TrackingService.distanceInMeters;
-
-    private MutableLiveData<String> duration = new MutableLiveData<>("00:00:00");
+    public LiveData<Long> timeRunInSeconds = TrackingService.timeRunInSeconds;
+    public LiveData<Float> currentSpeed = TrackingService.currentSpeed;
+    public LiveData<Double> currentElevation = TrackingService.currentElevation;
 
     public RecordViewModel(@NonNull Application application) {
         super(application);
     }
-
-    public LiveData<String> getDuration() { return duration; }
 
     public void toggleTracking() {
         if (isTracking.getValue() != null && isTracking.getValue()) {
