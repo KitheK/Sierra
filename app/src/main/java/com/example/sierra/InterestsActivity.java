@@ -1,5 +1,7 @@
 package com.example.sierra;
 
+import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -35,8 +37,24 @@ public class InterestsActivity extends AppCompatActivity {
         rvInterests.setAdapter(adapter);
 
         findViewById(R.id.btn_back).setOnClickListener(v -> finish());
+
         findViewById(R.id.btn_continue).setOnClickListener(v -> {
-            // Navigate to next
+            StringBuilder selected = new StringBuilder();
+            for (Interest interest : interests) {
+                if (interest.isSelected) {
+                    if (selected.length() > 0) selected.append(",");
+                    selected.append(interest.name);
+                }
+            }
+
+            SharedPreferences prefs = getSharedPreferences("sierra_prefs", MODE_PRIVATE);
+            prefs.edit().putString("interests", selected.toString()).apply();
+
+            startActivity(new Intent(this, LocationPermissionActivity.class));
+        });
+
+        findViewById(R.id.btn_skip).setOnClickListener(v -> {
+            startActivity(new Intent(this, LocationPermissionActivity.class));
         });
     }
 

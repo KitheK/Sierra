@@ -12,13 +12,13 @@
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="16.dp"
+        android:padding="16dp"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageButton
             android:id="@+id/btn_back"
-            android:layout_width="40.dp"
-            android:layout_height="40.dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@drawable/ic_arrow_back"
             app:tint="@color/primary" />
@@ -31,22 +31,22 @@
             android:orientation="horizontal">
 
             <View
-                android:layout_width="24.dp"
-                android:layout_height="6.dp"
+                android:layout_width="24dp"
+                android:layout_height="6dp"
                 android:background="@drawable/bg_indicator"
                 android:backgroundTint="#332C5926" />
 
             <View
-                android:layout_width="40.dp"
-                android:layout_height="6.dp"
-                android:layout_marginStart="8.dp"
+                android:layout_width="40dp"
+                android:layout_height="6dp"
+                android:layout_marginStart="8dp"
                 android:background="@drawable/bg_indicator"
                 android:backgroundTint="@color/primary" />
 
             <View
-                android:layout_width="24.dp"
-                android:layout_height="6.dp"
-                android:layout_marginStart="8.dp"
+                android:layout_width="24dp"
+                android:layout_height="6dp"
+                android:layout_marginStart="8dp"
                 android:background="@drawable/bg_indicator"
                 android:backgroundTint="#332C5926" />
         </LinearLayout>
@@ -55,7 +55,7 @@
             android:id="@+id/btn_skip"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:padding="8.dp"
+            android:padding="8dp"
             android:text="Skip"
             android:textColor="@color/primary"
             android:textStyle="bold" />
@@ -71,7 +71,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="24.dp">
+            android:padding="24dp">
 
             <TextView
                 android:layout_width="match_parent"
@@ -84,7 +84,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8.dp"
+                android:layout_marginTop="8dp"
                 android:text="Select your favorite activities to personalize your feed."
                 android:textColor="@color/slate_500"
                 android:textSize="16sp" />
@@ -93,7 +93,7 @@
                 android:id="@+id/rv_interests"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="32.dp"
+                android:layout_marginTop="32dp"
                 android:nestedScrollingEnabled="false" />
 
         </LinearLayout>
@@ -104,23 +104,23 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24.dp"
+        android:padding="24dp"
         app:layout_constraintBottom_toBottomOf="parent">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_continue"
             android:layout_width="match_parent"
-            android:layout_height="56.dp"
+            android:layout_height="56dp"
             android:text="Continue"
             android:textAllCaps="false"
             android:textSize="18sp"
             android:textStyle="bold"
-            app:cornerRadius="12.dp" />
+            app:cornerRadius="12dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16.dp"
+            android:layout_marginTop="16dp"
             android:gravity="center"
             android:text="You can change these later in settings"
             android:textColor="@color/slate_400"

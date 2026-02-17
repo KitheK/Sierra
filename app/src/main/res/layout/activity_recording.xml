@@ -9,21 +9,27 @@
         android:id="@+id/map_header"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:background="#E0E4E0"
         app:layout_constraintHeight_percent="0.45"
         app:layout_constraintTop_toTopOf="parent">
+
+        <org.osmdroid.views.MapView
+            android:id="@+id/map_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
 
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="16.dp">
+            android:padding="16dp">
 
             <ImageButton
-                android:layout_width="40.dp"
-                android:layout_height="40.dp"
+                android:id="@+id/btn_back"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:background="@drawable/bg_circle"
-                android:src="@drawable/ic_generic"
-                app:tint="@color/primary" />
+                android:src="@drawable/ic_arrow_back"
+                app:tint="@color/primary"
+                android:contentDescription="Back" />
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -32,19 +38,20 @@
                 android:background="@drawable/bg_indicator"
                 android:backgroundTint="#E6FFFFFF"
                 android:gravity="center_vertical"
-                android:paddingHorizontal="12.dp"
-                android:paddingVertical="6.dp">
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="6dp">
 
                 <ImageView
                     android:layout_width="14dp"
                     android:layout_height="14dp"
-                    android:src="@drawable/ic_generic"
+                    android:src="@drawable/ic_location"
                     app:tint="@color/primary" />
 
                 <TextView
+                    android:id="@+id/tv_gps_status"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="4.dp"
+                    android:layout_marginStart="4dp"
                     android:text="GPS STRONG"
                     android:textColor="@color/primary"
                     android:textSize="10sp"
@@ -52,12 +59,13 @@
             </LinearLayout>
 
             <ImageButton
-                android:layout_width="40.dp"
-                android:layout_height="40.dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:layout_alignParentEnd="true"
                 android:background="@drawable/bg_circle"
-                android:src="@drawable/ic_generic"
-                app:tint="@color/primary" />
+                android:src="@drawable/ic_explore"
+                app:tint="@color/primary"
+                android:contentDescription="Layers" />
         </RelativeLayout>
     </FrameLayout>
 
@@ -67,7 +75,7 @@
         android:layout_marginTop="-24dp"
         android:background="@drawable/bg_bottom_sheet"
         android:orientation="vertical"
-        android:padding="24.dp"
+        android:padding="24dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/map_header">
 
@@ -81,10 +89,11 @@
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/tv_duration"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="00:42:15"
+            android:text="00:00:00"
             android:textColor="@color/black"
             android:textSize="48sp"
             android:fontFamily="sans-serif-black" />
@@ -92,18 +101,18 @@
         <GridLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32.dp"
+            android:layout_marginTop="32dp"
             android:columnCount="2">
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_columnWeight="1"
-                android:layout_marginEnd="8.dp"
+                android:layout_marginEnd="8dp"
                 android:background="@drawable/bg_input"
                 android:gravity="center"
                 android:orientation="vertical"
-                android:padding="20.dp">
+                android:padding="20dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -114,9 +123,10 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tv_distance"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="5.20"
+                    android:text="0.00"
                     android:textColor="@color/black"
                     android:textSize="24sp"
                     android:textStyle="bold" />
@@ -126,11 +136,11 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_columnWeight="1"
-                android:layout_marginStart="8.dp"
+                android:layout_marginStart="8dp"
                 android:background="@drawable/bg_input"
                 android:gravity="center"
                 android:orientation="vertical"
-                android:padding="20.dp">
+                android:padding="20dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -141,9 +151,10 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tv_pace"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="5'12\""
+                    android:text="0'00\""
                     android:textColor="@color/black"
                     android:textSize="24sp"
                     android:textStyle="bold" />
@@ -156,6 +167,7 @@
             android:layout_weight="1" />
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab_start_stop"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
@@ -163,12 +175,14 @@
             app:backgroundTint="@color/primary"
             app:fabCustomSize="80dp"
             app:maxImageSize="40dp"
-            app:tint="@color/white" />
+            app:tint="@color/white"
+            android:contentDescription="Start Activity" />
 
         <TextView
+            android:id="@+id/tv_start_label"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16.dp"
+            android:layout_marginTop="16dp"
             android:gravity="center"
             android:text="START ACTIVITY"
             android:textColor="@color/primary"

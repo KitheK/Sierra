@@ -14,12 +14,14 @@
     <fragment
         android:id="@+id/navigation_routes"
         android:name="com.example.sierra.RoutesFragment"
-        android:label="Routes" />
+        android:label="Routes"
+        tools:layout="@layout/fragment_routes" />
 
     <fragment
         android:id="@+id/navigation_record"
         android:name="com.example.sierra.RecordFragment"
-        android:label="Record" />
+        android:label="Record"
+        tools:layout="@layout/fragment_record" />
 
     <fragment
         android:id="@+id/navigation_community"
@@ -29,8 +31,8 @@
 
     <fragment
         android:id="@+id/navigation_profile"
-        android:name="com.example.sierra.SettingsFragment"
+        android:name="com.example.sierra.ProfileFragment"
         android:label="Profile"
-        tools:layout="@layout/fragment_settings" />
+        tools:layout="@layout/fragment_profile" />
 
 </navigation>

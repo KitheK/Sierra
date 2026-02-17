@@ -3,9 +3,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="4.dp"
+    android:layout_margin="4dp"
     app:cardBackgroundColor="#0D2C5926"
-    app:cardCornerRadius="12.dp"
+    app:cardCornerRadius="12dp"
     app:cardElevation="0dp"
     app:strokeWidth="0dp">
 
@@ -13,7 +13,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16.dp">
+        android:padding="16dp">
 
         <ImageView
             android:layout_width="20dp"
@@ -24,7 +24,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8.dp"
+            android:layout_marginTop="8dp"
             android:text="DISTANCE"
             android:textColor="@color/slate_500"
             android:textSize="10sp"
