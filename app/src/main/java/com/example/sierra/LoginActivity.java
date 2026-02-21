@@ -95,7 +95,11 @@ public class LoginActivity extends AppCompatActivity {
         AuthManager.AuthCallback callback = new AuthManager.AuthCallback() {
             @Override
             public void onSuccess() {
-                navigateToMain();
+                if (isLoginMode) {
+                    navigateToMain();
+                } else {
+                    navigateToOnboarding();
+                }
             }
 
             @Override
@@ -117,6 +121,13 @@ public class LoginActivity extends AppCompatActivity {
 
     private void navigateToMain() {
         Intent intent = new Intent(this, MainActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
+    }
+
+    private void navigateToOnboarding() {
+        Intent intent = new Intent(this, InterestsActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();

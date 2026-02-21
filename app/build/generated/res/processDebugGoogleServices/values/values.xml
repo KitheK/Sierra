@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gcm_defaultSenderId" translatable="false">621436525641</string>
+    <string name="google_api_key" translatable="false">AIzaSyACmUHWjiq9U3684ErVeWOGHdypDTXVKjo</string>
+    <string name="google_app_id" translatable="false">1:621436525641:android:1fe6f8468473118baa3398</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyACmUHWjiq9U3684ErVeWOGHdypDTXVKjo</string>
+    <string name="google_storage_bucket" translatable="false">sierra-92b2b.firebasestorage.app</string>
+    <string name="project_id" translatable="false">sierra-92b2b</string>
+</resources>

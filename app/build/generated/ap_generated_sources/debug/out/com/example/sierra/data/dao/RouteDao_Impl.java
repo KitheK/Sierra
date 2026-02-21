@@ -1,0 +1,886 @@
+package com.example.sierra.data.dao;
+
+import android.database.Cursor;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.lifecycle.LiveData;
+import androidx.room.EntityDeletionOrUpdateAdapter;
+import androidx.room.EntityInsertionAdapter;
+import androidx.room.RoomDatabase;
+import androidx.room.RoomSQLiteQuery;
+import androidx.room.util.CursorUtil;
+import androidx.room.util.DBUtil;
+import androidx.sqlite.db.SupportSQLiteStatement;
+import com.example.sierra.data.entity.RouteEntity;
+import java.lang.Class;
+import java.lang.Exception;
+import java.lang.Integer;
+import java.lang.Override;
+import java.lang.String;
+import java.lang.SuppressWarnings;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.concurrent.Callable;
+
+@SuppressWarnings({"unchecked", "deprecation"})
+public final class RouteDao_Impl implements RouteDao {
+  private final RoomDatabase __db;
+
+  private final EntityInsertionAdapter<RouteEntity> __insertionAdapterOfRouteEntity;
+
+  private final EntityDeletionOrUpdateAdapter<RouteEntity> __deletionAdapterOfRouteEntity;
+
+  private final EntityDeletionOrUpdateAdapter<RouteEntity> __updateAdapterOfRouteEntity;
+
+  public RouteDao_Impl(@NonNull final RoomDatabase __db) {
+    this.__db = __db;
+    this.__insertionAdapterOfRouteEntity = new EntityInsertionAdapter<RouteEntity>(__db) {
+      @Override
+      @NonNull
+      protected String createQuery() {
+        return "INSERT OR ABORT INTO `routes` (`id`,`name`,`description`,`difficulty`,`activityType`,`distanceMeters`,`estimatedTimeMinutes`,`elevationGainMeters`,`polylineJson`,`startLat`,`startLng`,`locationName`,`rating`,`ratingCount`,`createdAt`,`updatedAt`,`isDraft`,`isPublished`,`creatorName`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+      }
+
+      @Override
+      protected void bind(@NonNull final SupportSQLiteStatement statement,
+          final RouteEntity entity) {
+        statement.bindLong(1, entity.id);
+        if (entity.name == null) {
+          statement.bindNull(2);
+        } else {
+          statement.bindString(2, entity.name);
+        }
+        if (entity.description == null) {
+          statement.bindNull(3);
+        } else {
+          statement.bindString(3, entity.description);
+        }
+        if (entity.difficulty == null) {
+          statement.bindNull(4);
+        } else {
+          statement.bindString(4, entity.difficulty);
+        }
+        if (entity.activityType == null) {
+          statement.bindNull(5);
+        } else {
+          statement.bindString(5, entity.activityType);
+        }
+        statement.bindDouble(6, entity.distanceMeters);
+        statement.bindLong(7, entity.estimatedTimeMinutes);
+        statement.bindDouble(8, entity.elevationGainMeters);
+        if (entity.polylineJson == null) {
+          statement.bindNull(9);
+        } else {
+          statement.bindString(9, entity.polylineJson);
+        }
+        statement.bindDouble(10, entity.startLat);
+        statement.bindDouble(11, entity.startLng);
+        if (entity.locationName == null) {
+          statement.bindNull(12);
+        } else {
+          statement.bindString(12, entity.locationName);
+        }
+        statement.bindDouble(13, entity.rating);
+        statement.bindLong(14, entity.ratingCount);
+        statement.bindLong(15, entity.createdAt);
+        statement.bindLong(16, entity.updatedAt);
+        final int _tmp = entity.isDraft ? 1 : 0;
+        statement.bindLong(17, _tmp);
+        final int _tmp_1 = entity.isPublished ? 1 : 0;
+        statement.bindLong(18, _tmp_1);
+        if (entity.creatorName == null) {
+          statement.bindNull(19);
+        } else {
+          statement.bindString(19, entity.creatorName);
+        }
+      }
+    };
+    this.__deletionAdapterOfRouteEntity = new EntityDeletionOrUpdateAdapter<RouteEntity>(__db) {
+      @Override
+      @NonNull
+      protected String createQuery() {
+        return "DELETE FROM `routes` WHERE `id` = ?";
+      }
+
+      @Override
+      protected void bind(@NonNull final SupportSQLiteStatement statement,
+          final RouteEntity entity) {
+        statement.bindLong(1, entity.id);
+      }
+    };
+    this.__updateAdapterOfRouteEntity = new EntityDeletionOrUpdateAdapter<RouteEntity>(__db) {
+      @Override
+      @NonNull
+      protected String createQuery() {
+        return "UPDATE OR ABORT `routes` SET `id` = ?,`name` = ?,`description` = ?,`difficulty` = ?,`activityType` = ?,`distanceMeters` = ?,`estimatedTimeMinutes` = ?,`elevationGainMeters` = ?,`polylineJson` = ?,`startLat` = ?,`startLng` = ?,`locationName` = ?,`rating` = ?,`ratingCount` = ?,`createdAt` = ?,`updatedAt` = ?,`isDraft` = ?,`isPublished` = ?,`creatorName` = ? WHERE `id` = ?";
+      }
+
+      @Override
+      protected void bind(@NonNull final SupportSQLiteStatement statement,
+          final RouteEntity entity) {
+        statement.bindLong(1, entity.id);
+        if (entity.name == null) {
+          statement.bindNull(2);
+        } else {
+          statement.bindString(2, entity.name);
+        }
+        if (entity.description == null) {
+          statement.bindNull(3);
+        } else {
+          statement.bindString(3, entity.description);
+        }
+        if (entity.difficulty == null) {
+          statement.bindNull(4);
+        } else {
+          statement.bindString(4, entity.difficulty);
+        }
+        if (entity.activityType == null) {
+          statement.bindNull(5);
+        } else {
+          statement.bindString(5, entity.activityType);
+        }
+        statement.bindDouble(6, entity.distanceMeters);
+        statement.bindLong(7, entity.estimatedTimeMinutes);
+        statement.bindDouble(8, entity.elevationGainMeters);
+        if (entity.polylineJson == null) {
+          statement.bindNull(9);
+        } else {
+          statement.bindString(9, entity.polylineJson);
+        }
+        statement.bindDouble(10, entity.startLat);
+        statement.bindDouble(11, entity.startLng);
+        if (entity.locationName == null) {
+          statement.bindNull(12);
+        } else {
+          statement.bindString(12, entity.locationName);
+        }
+        statement.bindDouble(13, entity.rating);
+        statement.bindLong(14, entity.ratingCount);
+        statement.bindLong(15, entity.createdAt);
+        statement.bindLong(16, entity.updatedAt);
+        final int _tmp = entity.isDraft ? 1 : 0;
+        statement.bindLong(17, _tmp);
+        final int _tmp_1 = entity.isPublished ? 1 : 0;
+        statement.bindLong(18, _tmp_1);
+        if (entity.creatorName == null) {
+          statement.bindNull(19);
+        } else {
+          statement.bindString(19, entity.creatorName);
+        }
+        statement.bindLong(20, entity.id);
+      }
+    };
+  }
+
+  @Override
+  public long insert(final RouteEntity route) {
+    __db.assertNotSuspendingTransaction();
+    __db.beginTransaction();
+    try {
+      final long _result = __insertionAdapterOfRouteEntity.insertAndReturnId(route);
+      __db.setTransactionSuccessful();
+      return _result;
+    } finally {
+      __db.endTransaction();
+    }
+  }
+
+  @Override
+  public void delete(final RouteEntity route) {
+    __db.assertNotSuspendingTransaction();
+    __db.beginTransaction();
+    try {
+      __deletionAdapterOfRouteEntity.handle(route);
+      __db.setTransactionSuccessful();
+    } finally {
+      __db.endTransaction();
+    }
+  }
+
+  @Override
+  public void update(final RouteEntity route) {
+    __db.assertNotSuspendingTransaction();
+    __db.beginTransaction();
+    try {
+      __updateAdapterOfRouteEntity.handle(route);
+      __db.setTransactionSuccessful();
+    } finally {
+      __db.endTransaction();
+    }
+  }
+
+  @Override
+  public LiveData<List<RouteEntity>> getAllRoutes() {
+    final String _sql = "SELECT * FROM routes ORDER BY createdAt DESC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
+    return __db.getInvalidationTracker().createLiveData(new String[] {"routes"}, false, new Callable<List<RouteEntity>>() {
+      @Override
+      @Nullable
+      public List<RouteEntity> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
+          final int _cursorIndexOfDescription = CursorUtil.getColumnIndexOrThrow(_cursor, "description");
+          final int _cursorIndexOfDifficulty = CursorUtil.getColumnIndexOrThrow(_cursor, "difficulty");
+          final int _cursorIndexOfActivityType = CursorUtil.getColumnIndexOrThrow(_cursor, "activityType");
+          final int _cursorIndexOfDistanceMeters = CursorUtil.getColumnIndexOrThrow(_cursor, "distanceMeters");
+          final int _cursorIndexOfEstimatedTimeMinutes = CursorUtil.getColumnIndexOrThrow(_cursor, "estimatedTimeMinutes");
+          final int _cursorIndexOfElevationGainMeters = CursorUtil.getColumnIndexOrThrow(_cursor, "elevationGainMeters");
+          final int _cursorIndexOfPolylineJson = CursorUtil.getColumnIndexOrThrow(_cursor, "polylineJson");
+          final int _cursorIndexOfStartLat = CursorUtil.getColumnIndexOrThrow(_cursor, "startLat");
+          final int _cursorIndexOfStartLng = CursorUtil.getColumnIndexOrThrow(_cursor, "startLng");
+          final int _cursorIndexOfLocationName = CursorUtil.getColumnIndexOrThrow(_cursor, "locationName");
+          final int _cursorIndexOfRating = CursorUtil.getColumnIndexOrThrow(_cursor, "rating");
+          final int _cursorIndexOfRatingCount = CursorUtil.getColumnIndexOrThrow(_cursor, "ratingCount");
+          final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
+          final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updatedAt");
+          final int _cursorIndexOfIsDraft = CursorUtil.getColumnIndexOrThrow(_cursor, "isDraft");
+          final int _cursorIndexOfIsPublished = CursorUtil.getColumnIndexOrThrow(_cursor, "isPublished");
+          final int _cursorIndexOfCreatorName = CursorUtil.getColumnIndexOrThrow(_cursor, "creatorName");
+          final List<RouteEntity> _result = new ArrayList<RouteEntity>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final RouteEntity _item;
+            _item = new RouteEntity();
+            _item.id = _cursor.getLong(_cursorIndexOfId);
+            if (_cursor.isNull(_cursorIndexOfName)) {
+              _item.name = null;
+            } else {
+              _item.name = _cursor.getString(_cursorIndexOfName);
+            }
+            if (_cursor.isNull(_cursorIndexOfDescription)) {
+              _item.description = null;
+            } else {
+              _item.description = _cursor.getString(_cursorIndexOfDescription);
+            }
+            if (_cursor.isNull(_cursorIndexOfDifficulty)) {
+              _item.difficulty = null;
+            } else {
+              _item.difficulty = _cursor.getString(_cursorIndexOfDifficulty);
+            }
+            if (_cursor.isNull(_cursorIndexOfActivityType)) {
+              _item.activityType = null;
+            } else {
+              _item.activityType = _cursor.getString(_cursorIndexOfActivityType);
+            }
+            _item.distanceMeters = _cursor.getDouble(_cursorIndexOfDistanceMeters);
+            _item.estimatedTimeMinutes = _cursor.getInt(_cursorIndexOfEstimatedTimeMinutes);
+            _item.elevationGainMeters = _cursor.getDouble(_cursorIndexOfElevationGainMeters);
+            if (_cursor.isNull(_cursorIndexOfPolylineJson)) {
+              _item.polylineJson = null;
+            } else {
+              _item.polylineJson = _cursor.getString(_cursorIndexOfPolylineJson);
+            }
+            _item.startLat = _cursor.getDouble(_cursorIndexOfStartLat);
+            _item.startLng = _cursor.getDouble(_cursorIndexOfStartLng);
+            if (_cursor.isNull(_cursorIndexOfLocationName)) {
+              _item.locationName = null;
+            } else {
+              _item.locationName = _cursor.getString(_cursorIndexOfLocationName);
+            }
+            _item.rating = _cursor.getFloat(_cursorIndexOfRating);
+            _item.ratingCount = _cursor.getInt(_cursorIndexOfRatingCount);
+            _item.createdAt = _cursor.getLong(_cursorIndexOfCreatedAt);
+            _item.updatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
+            final int _tmp;
+            _tmp = _cursor.getInt(_cursorIndexOfIsDraft);
+            _item.isDraft = _tmp != 0;
+            final int _tmp_1;
+            _tmp_1 = _cursor.getInt(_cursorIndexOfIsPublished);
+            _item.isPublished = _tmp_1 != 0;
+            if (_cursor.isNull(_cursorIndexOfCreatorName)) {
+              _item.creatorName = null;
+            } else {
+              _item.creatorName = _cursor.getString(_cursorIndexOfCreatorName);
+            }
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
+  }
+
+  @Override
+  public LiveData<List<RouteEntity>> getPublishedRoutes() {
+    final String _sql = "SELECT * FROM routes WHERE isPublished = 1 ORDER BY rating DESC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
+    return __db.getInvalidationTracker().createLiveData(new String[] {"routes"}, false, new Callable<List<RouteEntity>>() {
+      @Override
+      @Nullable
+      public List<RouteEntity> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
+          final int _cursorIndexOfDescription = CursorUtil.getColumnIndexOrThrow(_cursor, "description");
+          final int _cursorIndexOfDifficulty = CursorUtil.getColumnIndexOrThrow(_cursor, "difficulty");
+          final int _cursorIndexOfActivityType = CursorUtil.getColumnIndexOrThrow(_cursor, "activityType");
+          final int _cursorIndexOfDistanceMeters = CursorUtil.getColumnIndexOrThrow(_cursor, "distanceMeters");
+          final int _cursorIndexOfEstimatedTimeMinutes = CursorUtil.getColumnIndexOrThrow(_cursor, "estimatedTimeMinutes");
+          final int _cursorIndexOfElevationGainMeters = CursorUtil.getColumnIndexOrThrow(_cursor, "elevationGainMeters");
+          final int _cursorIndexOfPolylineJson = CursorUtil.getColumnIndexOrThrow(_cursor, "polylineJson");
+          final int _cursorIndexOfStartLat = CursorUtil.getColumnIndexOrThrow(_cursor, "startLat");
+          final int _cursorIndexOfStartLng = CursorUtil.getColumnIndexOrThrow(_cursor, "startLng");
+          final int _cursorIndexOfLocationName = CursorUtil.getColumnIndexOrThrow(_cursor, "locationName");
+          final int _cursorIndexOfRating = CursorUtil.getColumnIndexOrThrow(_cursor, "rating");
+          final int _cursorIndexOfRatingCount = CursorUtil.getColumnIndexOrThrow(_cursor, "ratingCount");
+          final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
+          final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updatedAt");
+          final int _cursorIndexOfIsDraft = CursorUtil.getColumnIndexOrThrow(_cursor, "isDraft");
+          final int _cursorIndexOfIsPublished = CursorUtil.getColumnIndexOrThrow(_cursor, "isPublished");
+          final int _cursorIndexOfCreatorName = CursorUtil.getColumnIndexOrThrow(_cursor, "creatorName");
+          final List<RouteEntity> _result = new ArrayList<RouteEntity>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final RouteEntity _item;
+            _item = new RouteEntity();
+            _item.id = _cursor.getLong(_cursorIndexOfId);
+            if (_cursor.isNull(_cursorIndexOfName)) {
+              _item.name = null;
+            } else {
+              _item.name = _cursor.getString(_cursorIndexOfName);
+            }
+            if (_cursor.isNull(_cursorIndexOfDescription)) {
+              _item.description = null;
+            } else {
+              _item.description = _cursor.getString(_cursorIndexOfDescription);
+            }
+            if (_cursor.isNull(_cursorIndexOfDifficulty)) {
+              _item.difficulty = null;
+            } else {
+              _item.difficulty = _cursor.getString(_cursorIndexOfDifficulty);
+            }
+            if (_cursor.isNull(_cursorIndexOfActivityType)) {
+              _item.activityType = null;
+            } else {
+              _item.activityType = _cursor.getString(_cursorIndexOfActivityType);
+            }
+            _item.distanceMeters = _cursor.getDouble(_cursorIndexOfDistanceMeters);
+            _item.estimatedTimeMinutes = _cursor.getInt(_cursorIndexOfEstimatedTimeMinutes);
+            _item.elevationGainMeters = _cursor.getDouble(_cursorIndexOfElevationGainMeters);
+            if (_cursor.isNull(_cursorIndexOfPolylineJson)) {
+              _item.polylineJson = null;
+            } else {
+              _item.polylineJson = _cursor.getString(_cursorIndexOfPolylineJson);
+            }
+            _item.startLat = _cursor.getDouble(_cursorIndexOfStartLat);
+            _item.startLng = _cursor.getDouble(_cursorIndexOfStartLng);
+            if (_cursor.isNull(_cursorIndexOfLocationName)) {
+              _item.locationName = null;
+            } else {
+              _item.locationName = _cursor.getString(_cursorIndexOfLocationName);
+            }
+            _item.rating = _cursor.getFloat(_cursorIndexOfRating);
+            _item.ratingCount = _cursor.getInt(_cursorIndexOfRatingCount);
+            _item.createdAt = _cursor.getLong(_cursorIndexOfCreatedAt);
+            _item.updatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
+            final int _tmp;
+            _tmp = _cursor.getInt(_cursorIndexOfIsDraft);
+            _item.isDraft = _tmp != 0;
+            final int _tmp_1;
+            _tmp_1 = _cursor.getInt(_cursorIndexOfIsPublished);
+            _item.isPublished = _tmp_1 != 0;
+            if (_cursor.isNull(_cursorIndexOfCreatorName)) {
+              _item.creatorName = null;
+            } else {
+              _item.creatorName = _cursor.getString(_cursorIndexOfCreatorName);
+            }
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
+  }
+
+  @Override
+  public LiveData<List<RouteEntity>> getDraftRoutes() {
+    final String _sql = "SELECT * FROM routes WHERE isDraft = 1 ORDER BY updatedAt DESC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
+    return __db.getInvalidationTracker().createLiveData(new String[] {"routes"}, false, new Callable<List<RouteEntity>>() {
+      @Override
+      @Nullable
+      public List<RouteEntity> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
+          final int _cursorIndexOfDescription = CursorUtil.getColumnIndexOrThrow(_cursor, "description");
+          final int _cursorIndexOfDifficulty = CursorUtil.getColumnIndexOrThrow(_cursor, "difficulty");
+          final int _cursorIndexOfActivityType = CursorUtil.getColumnIndexOrThrow(_cursor, "activityType");
+          final int _cursorIndexOfDistanceMeters = CursorUtil.getColumnIndexOrThrow(_cursor, "distanceMeters");
+          final int _cursorIndexOfEstimatedTimeMinutes = CursorUtil.getColumnIndexOrThrow(_cursor, "estimatedTimeMinutes");
+          final int _cursorIndexOfElevationGainMeters = CursorUtil.getColumnIndexOrThrow(_cursor, "elevationGainMeters");
+          final int _cursorIndexOfPolylineJson = CursorUtil.getColumnIndexOrThrow(_cursor, "polylineJson");
+          final int _cursorIndexOfStartLat = CursorUtil.getColumnIndexOrThrow(_cursor, "startLat");
+          final int _cursorIndexOfStartLng = CursorUtil.getColumnIndexOrThrow(_cursor, "startLng");
+          final int _cursorIndexOfLocationName = CursorUtil.getColumnIndexOrThrow(_cursor, "locationName");
+          final int _cursorIndexOfRating = CursorUtil.getColumnIndexOrThrow(_cursor, "rating");
+          final int _cursorIndexOfRatingCount = CursorUtil.getColumnIndexOrThrow(_cursor, "ratingCount");
+          final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
+          final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updatedAt");
+          final int _cursorIndexOfIsDraft = CursorUtil.getColumnIndexOrThrow(_cursor, "isDraft");
+          final int _cursorIndexOfIsPublished = CursorUtil.getColumnIndexOrThrow(_cursor, "isPublished");
+          final int _cursorIndexOfCreatorName = CursorUtil.getColumnIndexOrThrow(_cursor, "creatorName");
+          final List<RouteEntity> _result = new ArrayList<RouteEntity>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final RouteEntity _item;
+            _item = new RouteEntity();
+            _item.id = _cursor.getLong(_cursorIndexOfId);
+            if (_cursor.isNull(_cursorIndexOfName)) {
+              _item.name = null;
+            } else {
+              _item.name = _cursor.getString(_cursorIndexOfName);
+            }
+            if (_cursor.isNull(_cursorIndexOfDescription)) {
+              _item.description = null;
+            } else {
+              _item.description = _cursor.getString(_cursorIndexOfDescription);
+            }
+            if (_cursor.isNull(_cursorIndexOfDifficulty)) {
+              _item.difficulty = null;
+            } else {
+              _item.difficulty = _cursor.getString(_cursorIndexOfDifficulty);
+            }
+            if (_cursor.isNull(_cursorIndexOfActivityType)) {
+              _item.activityType = null;
+            } else {
+              _item.activityType = _cursor.getString(_cursorIndexOfActivityType);
+            }
+            _item.distanceMeters = _cursor.getDouble(_cursorIndexOfDistanceMeters);
+            _item.estimatedTimeMinutes = _cursor.getInt(_cursorIndexOfEstimatedTimeMinutes);
+            _item.elevationGainMeters = _cursor.getDouble(_cursorIndexOfElevationGainMeters);
+            if (_cursor.isNull(_cursorIndexOfPolylineJson)) {
+              _item.polylineJson = null;
+            } else {
+              _item.polylineJson = _cursor.getString(_cursorIndexOfPolylineJson);
+            }
+            _item.startLat = _cursor.getDouble(_cursorIndexOfStartLat);
+            _item.startLng = _cursor.getDouble(_cursorIndexOfStartLng);
+            if (_cursor.isNull(_cursorIndexOfLocationName)) {
+              _item.locationName = null;
+            } else {
+              _item.locationName = _cursor.getString(_cursorIndexOfLocationName);
+            }
+            _item.rating = _cursor.getFloat(_cursorIndexOfRating);
+            _item.ratingCount = _cursor.getInt(_cursorIndexOfRatingCount);
+            _item.createdAt = _cursor.getLong(_cursorIndexOfCreatedAt);
+            _item.updatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
+            final int _tmp;
+            _tmp = _cursor.getInt(_cursorIndexOfIsDraft);
+            _item.isDraft = _tmp != 0;
+            final int _tmp_1;
+            _tmp_1 = _cursor.getInt(_cursorIndexOfIsPublished);
+            _item.isPublished = _tmp_1 != 0;
+            if (_cursor.isNull(_cursorIndexOfCreatorName)) {
+              _item.creatorName = null;
+            } else {
+              _item.creatorName = _cursor.getString(_cursorIndexOfCreatorName);
+            }
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
+  }
+
+  @Override
+  public LiveData<RouteEntity> getRouteById(final long routeId) {
+    final String _sql = "SELECT * FROM routes WHERE id = ?";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
+    int _argIndex = 1;
+    _statement.bindLong(_argIndex, routeId);
+    return __db.getInvalidationTracker().createLiveData(new String[] {"routes"}, false, new Callable<RouteEntity>() {
+      @Override
+      @Nullable
+      public RouteEntity call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
+          final int _cursorIndexOfDescription = CursorUtil.getColumnIndexOrThrow(_cursor, "description");
+          final int _cursorIndexOfDifficulty = CursorUtil.getColumnIndexOrThrow(_cursor, "difficulty");
+          final int _cursorIndexOfActivityType = CursorUtil.getColumnIndexOrThrow(_cursor, "activityType");
+          final int _cursorIndexOfDistanceMeters = CursorUtil.getColumnIndexOrThrow(_cursor, "distanceMeters");
+          final int _cursorIndexOfEstimatedTimeMinutes = CursorUtil.getColumnIndexOrThrow(_cursor, "estimatedTimeMinutes");
+          final int _cursorIndexOfElevationGainMeters = CursorUtil.getColumnIndexOrThrow(_cursor, "elevationGainMeters");
+          final int _cursorIndexOfPolylineJson = CursorUtil.getColumnIndexOrThrow(_cursor, "polylineJson");
+          final int _cursorIndexOfStartLat = CursorUtil.getColumnIndexOrThrow(_cursor, "startLat");
+          final int _cursorIndexOfStartLng = CursorUtil.getColumnIndexOrThrow(_cursor, "startLng");
+          final int _cursorIndexOfLocationName = CursorUtil.getColumnIndexOrThrow(_cursor, "locationName");
+          final int _cursorIndexOfRating = CursorUtil.getColumnIndexOrThrow(_cursor, "rating");
+          final int _cursorIndexOfRatingCount = CursorUtil.getColumnIndexOrThrow(_cursor, "ratingCount");
+          final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
+          final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updatedAt");
+          final int _cursorIndexOfIsDraft = CursorUtil.getColumnIndexOrThrow(_cursor, "isDraft");
+          final int _cursorIndexOfIsPublished = CursorUtil.getColumnIndexOrThrow(_cursor, "isPublished");
+          final int _cursorIndexOfCreatorName = CursorUtil.getColumnIndexOrThrow(_cursor, "creatorName");
+          final RouteEntity _result;
+          if (_cursor.moveToFirst()) {
+            _result = new RouteEntity();
+            _result.id = _cursor.getLong(_cursorIndexOfId);
+            if (_cursor.isNull(_cursorIndexOfName)) {
+              _result.name = null;
+            } else {
+              _result.name = _cursor.getString(_cursorIndexOfName);
+            }
+            if (_cursor.isNull(_cursorIndexOfDescription)) {
+              _result.description = null;
+            } else {
+              _result.description = _cursor.getString(_cursorIndexOfDescription);
+            }
+            if (_cursor.isNull(_cursorIndexOfDifficulty)) {
+              _result.difficulty = null;
+            } else {
+              _result.difficulty = _cursor.getString(_cursorIndexOfDifficulty);
+            }
+            if (_cursor.isNull(_cursorIndexOfActivityType)) {
+              _result.activityType = null;
+            } else {
+              _result.activityType = _cursor.getString(_cursorIndexOfActivityType);
+            }
+            _result.distanceMeters = _cursor.getDouble(_cursorIndexOfDistanceMeters);
+            _result.estimatedTimeMinutes = _cursor.getInt(_cursorIndexOfEstimatedTimeMinutes);
+            _result.elevationGainMeters = _cursor.getDouble(_cursorIndexOfElevationGainMeters);
+            if (_cursor.isNull(_cursorIndexOfPolylineJson)) {
+              _result.polylineJson = null;
+            } else {
+              _result.polylineJson = _cursor.getString(_cursorIndexOfPolylineJson);
+            }
+            _result.startLat = _cursor.getDouble(_cursorIndexOfStartLat);
+            _result.startLng = _cursor.getDouble(_cursorIndexOfStartLng);
+            if (_cursor.isNull(_cursorIndexOfLocationName)) {
+              _result.locationName = null;
+            } else {
+              _result.locationName = _cursor.getString(_cursorIndexOfLocationName);
+            }
+            _result.rating = _cursor.getFloat(_cursorIndexOfRating);
+            _result.ratingCount = _cursor.getInt(_cursorIndexOfRatingCount);
+            _result.createdAt = _cursor.getLong(_cursorIndexOfCreatedAt);
+            _result.updatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
+            final int _tmp;
+            _tmp = _cursor.getInt(_cursorIndexOfIsDraft);
+            _result.isDraft = _tmp != 0;
+            final int _tmp_1;
+            _tmp_1 = _cursor.getInt(_cursorIndexOfIsPublished);
+            _result.isPublished = _tmp_1 != 0;
+            if (_cursor.isNull(_cursorIndexOfCreatorName)) {
+              _result.creatorName = null;
+            } else {
+              _result.creatorName = _cursor.getString(_cursorIndexOfCreatorName);
+            }
+          } else {
+            _result = null;
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
+  }
+
+  @Override
+  public LiveData<List<RouteEntity>> getRoutesByType(final String type) {
+    final String _sql = "SELECT * FROM routes WHERE activityType = ? AND isPublished = 1 ORDER BY rating DESC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
+    int _argIndex = 1;
+    if (type == null) {
+      _statement.bindNull(_argIndex);
+    } else {
+      _statement.bindString(_argIndex, type);
+    }
+    return __db.getInvalidationTracker().createLiveData(new String[] {"routes"}, false, new Callable<List<RouteEntity>>() {
+      @Override
+      @Nullable
+      public List<RouteEntity> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
+          final int _cursorIndexOfDescription = CursorUtil.getColumnIndexOrThrow(_cursor, "description");
+          final int _cursorIndexOfDifficulty = CursorUtil.getColumnIndexOrThrow(_cursor, "difficulty");
+          final int _cursorIndexOfActivityType = CursorUtil.getColumnIndexOrThrow(_cursor, "activityType");
+          final int _cursorIndexOfDistanceMeters = CursorUtil.getColumnIndexOrThrow(_cursor, "distanceMeters");
+          final int _cursorIndexOfEstimatedTimeMinutes = CursorUtil.getColumnIndexOrThrow(_cursor, "estimatedTimeMinutes");
+          final int _cursorIndexOfElevationGainMeters = CursorUtil.getColumnIndexOrThrow(_cursor, "elevationGainMeters");
+          final int _cursorIndexOfPolylineJson = CursorUtil.getColumnIndexOrThrow(_cursor, "polylineJson");
+          final int _cursorIndexOfStartLat = CursorUtil.getColumnIndexOrThrow(_cursor, "startLat");
+          final int _cursorIndexOfStartLng = CursorUtil.getColumnIndexOrThrow(_cursor, "startLng");
+          final int _cursorIndexOfLocationName = CursorUtil.getColumnIndexOrThrow(_cursor, "locationName");
+          final int _cursorIndexOfRating = CursorUtil.getColumnIndexOrThrow(_cursor, "rating");
+          final int _cursorIndexOfRatingCount = CursorUtil.getColumnIndexOrThrow(_cursor, "ratingCount");
+          final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
+          final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updatedAt");
+          final int _cursorIndexOfIsDraft = CursorUtil.getColumnIndexOrThrow(_cursor, "isDraft");
+          final int _cursorIndexOfIsPublished = CursorUtil.getColumnIndexOrThrow(_cursor, "isPublished");
+          final int _cursorIndexOfCreatorName = CursorUtil.getColumnIndexOrThrow(_cursor, "creatorName");
+          final List<RouteEntity> _result = new ArrayList<RouteEntity>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final RouteEntity _item;
+            _item = new RouteEntity();
+            _item.id = _cursor.getLong(_cursorIndexOfId);
+            if (_cursor.isNull(_cursorIndexOfName)) {
+              _item.name = null;
+            } else {
+              _item.name = _cursor.getString(_cursorIndexOfName);
+            }
+            if (_cursor.isNull(_cursorIndexOfDescription)) {
+              _item.description = null;
+            } else {
+              _item.description = _cursor.getString(_cursorIndexOfDescription);
+            }
+            if (_cursor.isNull(_cursorIndexOfDifficulty)) {
+              _item.difficulty = null;
+            } else {
+              _item.difficulty = _cursor.getString(_cursorIndexOfDifficulty);
+            }
+            if (_cursor.isNull(_cursorIndexOfActivityType)) {
+              _item.activityType = null;
+            } else {
+              _item.activityType = _cursor.getString(_cursorIndexOfActivityType);
+            }
+            _item.distanceMeters = _cursor.getDouble(_cursorIndexOfDistanceMeters);
+            _item.estimatedTimeMinutes = _cursor.getInt(_cursorIndexOfEstimatedTimeMinutes);
+            _item.elevationGainMeters = _cursor.getDouble(_cursorIndexOfElevationGainMeters);
+            if (_cursor.isNull(_cursorIndexOfPolylineJson)) {
+              _item.polylineJson = null;
+            } else {
+              _item.polylineJson = _cursor.getString(_cursorIndexOfPolylineJson);
+            }
+            _item.startLat = _cursor.getDouble(_cursorIndexOfStartLat);
+            _item.startLng = _cursor.getDouble(_cursorIndexOfStartLng);
+            if (_cursor.isNull(_cursorIndexOfLocationName)) {
+              _item.locationName = null;
+            } else {
+              _item.locationName = _cursor.getString(_cursorIndexOfLocationName);
+            }
+            _item.rating = _cursor.getFloat(_cursorIndexOfRating);
+            _item.ratingCount = _cursor.getInt(_cursorIndexOfRatingCount);
+            _item.createdAt = _cursor.getLong(_cursorIndexOfCreatedAt);
+            _item.updatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
+            final int _tmp;
+            _tmp = _cursor.getInt(_cursorIndexOfIsDraft);
+            _item.isDraft = _tmp != 0;
+            final int _tmp_1;
+            _tmp_1 = _cursor.getInt(_cursorIndexOfIsPublished);
+            _item.isPublished = _tmp_1 != 0;
+            if (_cursor.isNull(_cursorIndexOfCreatorName)) {
+              _item.creatorName = null;
+            } else {
+              _item.creatorName = _cursor.getString(_cursorIndexOfCreatorName);
+            }
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
+  }
+
+  @Override
+  public LiveData<List<RouteEntity>> searchRoutes(final String query) {
+    final String _sql = "SELECT * FROM routes WHERE name LIKE '%' || ? || '%' OR locationName LIKE '%' || ? || '%'";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 2);
+    int _argIndex = 1;
+    if (query == null) {
+      _statement.bindNull(_argIndex);
+    } else {
+      _statement.bindString(_argIndex, query);
+    }
+    _argIndex = 2;
+    if (query == null) {
+      _statement.bindNull(_argIndex);
+    } else {
+      _statement.bindString(_argIndex, query);
+    }
+    return __db.getInvalidationTracker().createLiveData(new String[] {"routes"}, false, new Callable<List<RouteEntity>>() {
+      @Override
+      @Nullable
+      public List<RouteEntity> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
+          final int _cursorIndexOfDescription = CursorUtil.getColumnIndexOrThrow(_cursor, "description");
+          final int _cursorIndexOfDifficulty = CursorUtil.getColumnIndexOrThrow(_cursor, "difficulty");
+          final int _cursorIndexOfActivityType = CursorUtil.getColumnIndexOrThrow(_cursor, "activityType");
+          final int _cursorIndexOfDistanceMeters = CursorUtil.getColumnIndexOrThrow(_cursor, "distanceMeters");
+          final int _cursorIndexOfEstimatedTimeMinutes = CursorUtil.getColumnIndexOrThrow(_cursor, "estimatedTimeMinutes");
+          final int _cursorIndexOfElevationGainMeters = CursorUtil.getColumnIndexOrThrow(_cursor, "elevationGainMeters");
+          final int _cursorIndexOfPolylineJson = CursorUtil.getColumnIndexOrThrow(_cursor, "polylineJson");
+          final int _cursorIndexOfStartLat = CursorUtil.getColumnIndexOrThrow(_cursor, "startLat");
+          final int _cursorIndexOfStartLng = CursorUtil.getColumnIndexOrThrow(_cursor, "startLng");
+          final int _cursorIndexOfLocationName = CursorUtil.getColumnIndexOrThrow(_cursor, "locationName");
+          final int _cursorIndexOfRating = CursorUtil.getColumnIndexOrThrow(_cursor, "rating");
+          final int _cursorIndexOfRatingCount = CursorUtil.getColumnIndexOrThrow(_cursor, "ratingCount");
+          final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
+          final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updatedAt");
+          final int _cursorIndexOfIsDraft = CursorUtil.getColumnIndexOrThrow(_cursor, "isDraft");
+          final int _cursorIndexOfIsPublished = CursorUtil.getColumnIndexOrThrow(_cursor, "isPublished");
+          final int _cursorIndexOfCreatorName = CursorUtil.getColumnIndexOrThrow(_cursor, "creatorName");
+          final List<RouteEntity> _result = new ArrayList<RouteEntity>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final RouteEntity _item;
+            _item = new RouteEntity();
+            _item.id = _cursor.getLong(_cursorIndexOfId);
+            if (_cursor.isNull(_cursorIndexOfName)) {
+              _item.name = null;
+            } else {
+              _item.name = _cursor.getString(_cursorIndexOfName);
+            }
+            if (_cursor.isNull(_cursorIndexOfDescription)) {
+              _item.description = null;
+            } else {
+              _item.description = _cursor.getString(_cursorIndexOfDescription);
+            }
+            if (_cursor.isNull(_cursorIndexOfDifficulty)) {
+              _item.difficulty = null;
+            } else {
+              _item.difficulty = _cursor.getString(_cursorIndexOfDifficulty);
+            }
+            if (_cursor.isNull(_cursorIndexOfActivityType)) {
+              _item.activityType = null;
+            } else {
+              _item.activityType = _cursor.getString(_cursorIndexOfActivityType);
+            }
+            _item.distanceMeters = _cursor.getDouble(_cursorIndexOfDistanceMeters);
+            _item.estimatedTimeMinutes = _cursor.getInt(_cursorIndexOfEstimatedTimeMinutes);
+            _item.elevationGainMeters = _cursor.getDouble(_cursorIndexOfElevationGainMeters);
+            if (_cursor.isNull(_cursorIndexOfPolylineJson)) {
+              _item.polylineJson = null;
+            } else {
+              _item.polylineJson = _cursor.getString(_cursorIndexOfPolylineJson);
+            }
+            _item.startLat = _cursor.getDouble(_cursorIndexOfStartLat);
+            _item.startLng = _cursor.getDouble(_cursorIndexOfStartLng);
+            if (_cursor.isNull(_cursorIndexOfLocationName)) {
+              _item.locationName = null;
+            } else {
+              _item.locationName = _cursor.getString(_cursorIndexOfLocationName);
+            }
+            _item.rating = _cursor.getFloat(_cursorIndexOfRating);
+            _item.ratingCount = _cursor.getInt(_cursorIndexOfRatingCount);
+            _item.createdAt = _cursor.getLong(_cursorIndexOfCreatedAt);
+            _item.updatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
+            final int _tmp;
+            _tmp = _cursor.getInt(_cursorIndexOfIsDraft);
+            _item.isDraft = _tmp != 0;
+            final int _tmp_1;
+            _tmp_1 = _cursor.getInt(_cursorIndexOfIsPublished);
+            _item.isPublished = _tmp_1 != 0;
+            if (_cursor.isNull(_cursorIndexOfCreatorName)) {
+              _item.creatorName = null;
+            } else {
+              _item.creatorName = _cursor.getString(_cursorIndexOfCreatorName);
+            }
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
+  }
+
+  @Override
+  public LiveData<Integer> getRouteCount() {
+    final String _sql = "SELECT COUNT(*) FROM routes";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
+    return __db.getInvalidationTracker().createLiveData(new String[] {"routes"}, false, new Callable<Integer>() {
+      @Override
+      @Nullable
+      public Integer call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final Integer _result;
+          if (_cursor.moveToFirst()) {
+            final Integer _tmp;
+            if (_cursor.isNull(0)) {
+              _tmp = null;
+            } else {
+              _tmp = _cursor.getInt(0);
+            }
+            _result = _tmp;
+          } else {
+            _result = null;
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
+  }
+
+  @Override
+  public int getRouteCountSync() {
+    final String _sql = "SELECT COUNT(*) FROM routes";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
+    __db.assertNotSuspendingTransaction();
+    final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+    try {
+      final int _result;
+      if (_cursor.moveToFirst()) {
+        _result = _cursor.getInt(0);
+      } else {
+        _result = 0;
+      }
+      return _result;
+    } finally {
+      _cursor.close();
+      _statement.release();
+    }
+  }
+
+  @NonNull
+  public static List<Class<?>> getRequiredConverters() {
+    return Collections.emptyList();
+  }
+}

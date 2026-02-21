@@ -1,5 +1,9 @@
-apply plugin: 'com.android.application'
-
+plugins {
+    id 'com.android.application'
+    // Ensure the Google Services plugin is applied
+    id 'com.google.gms.google-services'
+    id 'androidx.navigation.safeargs'
+}
 android {
     namespace = 'com.example.sierra'
     compileSdk = 34
@@ -27,6 +31,10 @@ android {
 }
 
 dependencies {
+
+
+    implementation platform('com.google.firebase:firebase-bom:33.1.0')
+    implementation 'com.google.firebase:firebase-analytics'
     // AndroidX Core
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'com.google.android.material:material:1.11.0'
@@ -47,6 +55,7 @@ dependencies {
     // Room Database
     implementation 'androidx.room:room-runtime:2.6.1'
     annotationProcessor 'androidx.room:room-compiler:2.6.1'
+    testImplementation "androidx.room:room-testing:2.6.1"
 
     // Maps - osmdroid (OpenStreetMap)
     implementation 'org.osmdroid:osmdroid-android:6.1.18'

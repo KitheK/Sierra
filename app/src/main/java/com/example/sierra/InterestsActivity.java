@@ -58,6 +58,7 @@ public class InterestsActivity extends AppCompatActivity {
     private void setupButtons() {
         MaterialButton btnContinue = findViewById(R.id.btn_continue);
         TextView btnSkip = findViewById(R.id.btn_skip);
+        View btnBack = findViewById(R.id.btn_back);
 
         btnContinue.setOnClickListener(v -> {
             saveInterests();
@@ -65,6 +66,10 @@ public class InterestsActivity extends AppCompatActivity {
         });
 
         btnSkip.setOnClickListener(v -> navigateToLocationPermission());
+        
+        if (btnBack != null) {
+            btnBack.setOnClickListener(v -> finish());
+        }
     }
 
     private void saveInterests() {
@@ -128,8 +133,8 @@ public class InterestsActivity extends AppCompatActivity {
 
             ViewHolder(View v) {
                 super(v);
-                ivIcon = v.findViewById(R.id.iv_icon);
-                tvName = v.findViewById(R.id.tv_name);
+                ivIcon = v.findViewById(R.id.interest_icon);
+                tvName = v.findViewById(R.id.interest_name);
             }
         }
     }

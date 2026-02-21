@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background_dark">#161D15</color>
+    <color name="background_light">#F6F7F6</color>
+    <color name="black">#000000</color>
+    <color name="primary">#2C5926</color>
+    <color name="primary_light">#EAF0E9</color>
+    <color name="slate_400">#94a3b8</color>
+    <color name="slate_500">#64748b</color>
+    <color name="text_dark">#F9FBF9</color>
+    <color name="text_light">#121811</color>
+    <color name="white">#FFFFFF</color>
+    <string name="app_name">Sierra</string>
+    <string name="gcm_defaultSenderId" translatable="false">621436525641</string>
+    <string name="google_api_key" translatable="false">AIzaSyACmUHWjiq9U3684ErVeWOGHdypDTXVKjo</string>
+    <string name="google_app_id" translatable="false">1:621436525641:android:1fe6f8468473118baa3398</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyACmUHWjiq9U3684ErVeWOGHdypDTXVKjo</string>
+    <string name="google_storage_bucket" translatable="false">sierra-92b2b.firebasestorage.app</string>
+    <string name="project_id" translatable="false">sierra-92b2b</string>
+    <style name="CircleImage" parent="">
+        <item name="cornerSize">50%</item>
+    </style>
+    <style name="Theme.Sierra" parent="Theme.Material3.Light.NoActionBar">
+        
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        
+        <item name="colorSecondary">@color/primary_light</item>
+        <item name="colorOnSecondary">@color/primary</item>
+        
+        <item name="android:statusBarColor">@color/background_light</item>
+        <item name="android:windowLightStatusBar">true</item>
+        
+        <item name="android:windowBackground">@color/background_light</item>
+    </style>
+    <style name="Theme.Sierra.Dark" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/primary_light</item>
+        <item name="colorOnSecondary">@color/primary</item>
+        <item name="android:statusBarColor">@color/background_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">@color/background_dark</item>
+    </style>
+</resources>

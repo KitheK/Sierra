@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "621436525641",
+    "project_id": "sierra-92b2b",
+    "storage_bucket": "sierra-92b2b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:621436525641:android:1fe6f8468473118baa3398",
+        "android_client_info": {
+          "package_name": "com.example.sierra"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyACmUHWjiq9U3684ErVeWOGHdypDTXVKjo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

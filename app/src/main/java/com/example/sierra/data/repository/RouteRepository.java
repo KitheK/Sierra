@@ -59,6 +59,54 @@ public class RouteRepository {
         executor.execute(() -> routeDao.delete(route));
     }
 
+    public void seedSampleData() {
+        executor.execute(() -> {
+            if (routeDao.getRouteCountSync() == 0) {
+                RouteEntity r1 = new RouteEntity();
+                r1.name = "Mountain Peak Loop";
+                r1.description = "A challenging hike with rewarding views of the valley.";
+                r1.difficulty = "Hard";
+                r1.activityType = "Hike";
+                r1.distanceMeters = 8500;
+                r1.estimatedTimeMinutes = 180;
+                r1.locationName = "North Cascades";
+                r1.rating = 4.8f;
+                r1.isPublished = true;
+                r1.isDraft = false;
+                r1.creatorName = "Sierra Team";
+                routeDao.insert(r1);
+
+                RouteEntity r2 = new RouteEntity();
+                r2.name = "Riverfront Trail";
+                r2.description = "Flat and scenic paved path along the river, perfect for a morning run.";
+                r2.difficulty = "Easy";
+                r2.activityType = "Run";
+                r2.distanceMeters = 5000;
+                r2.estimatedTimeMinutes = 30;
+                r2.locationName = "Downtown Area";
+                r2.rating = 4.5f;
+                r2.isPublished = true;
+                r2.isDraft = false;
+                r2.creatorName = "Sierra Team";
+                routeDao.insert(r2);
+
+                RouteEntity r3 = new RouteEntity();
+                r3.name = "Pine Forest Cycle";
+                r3.description = "Wooded trails for mountain biking enthusiasts.";
+                r3.difficulty = "Moderate";
+                r3.activityType = "Bike";
+                r3.distanceMeters = 12000;
+                r3.estimatedTimeMinutes = 60;
+                r3.locationName = "Greenwood Park";
+                r3.rating = 4.2f;
+                r3.isPublished = true;
+                r3.isDraft = false;
+                r3.creatorName = "Sierra Team";
+                routeDao.insert(r3);
+            }
+        });
+    }
+
     public interface InsertCallback {
         void onInserted(long id);
     }

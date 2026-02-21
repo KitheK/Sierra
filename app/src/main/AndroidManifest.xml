@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
@@ -29,17 +31,24 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".MainActivity" />
-        <activity android:name=".LoginActivity" />
-        <activity android:name=".InterestsActivity" />
-        <activity android:name=".LocationPermissionActivity" />
-        <activity android:name=".CreateRouteActivity" />
-        <activity android:name=".RouteDetailsActivity" />
-        <activity android:name=".RecordingActivity" />
+        <activity android:name=".MainActivity"
+            android:exported="false"/>
+        <activity android:name=".LoginActivity"
+            android:exported="false"/>
+        <activity android:name=".InterestsActivity"
+            android:exported="false"/>
+        <activity android:name=".LocationPermissionActivity"
+            android:exported="false"/>
+        <activity android:name=".CreateRouteActivity"
+            android:exported="false"/>
+        <activity android:name=".RouteDetailsActivity"
+            android:exported="false"/>
+        <activity android:name=".RecordingActivity"
+            android:exported="false"/>
 
         <service
             android:name=".service.TrackingService"
-            android:foregroundServiceType="location"
+            android:foregroundServiceType="location|microphone"
             android:exported="false" />
 
     </application>
