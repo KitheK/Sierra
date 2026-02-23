@@ -1,33 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/interest_card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="16dp"
-    app:cardBackgroundColor="@color/white"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="0dp"
-    app:strokeColor="@color/slate_400"
-    app:strokeWidth="1dp">
+    android:layout_marginBottom="12dp"
+    android:background="@drawable/bg_card_unselected"
+    android:clickable="true"
+    android:focusable="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="20dp">
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="14dp">
 
         <FrameLayout
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:id="@+id/icon_bg"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
             android:background="@drawable/bg_icon_rounded"
             android:backgroundTint="@color/primary_light">
 
             <ImageView
                 android:id="@+id/interest_icon"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
                 android:layout_gravity="center"
                 android:tint="@color/primary" />
         </FrameLayout>
@@ -36,20 +35,19 @@
             android:id="@+id/interest_name"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
+            android:layout_marginStart="14dp"
             android:layout_weight="1"
             android:text="Running"
             android:textColor="@color/text_light"
-            android:textSize="18sp"
-            android:fontFamily="sans-serif-black" />
+            android:textSize="16sp"
+            android:textStyle="bold" />
 
         <ImageView
             android:id="@+id/check_icon"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
             android:src="@drawable/ic_check_circle"
             android:tint="@color/primary"
             android:visibility="gone" />
-
     </LinearLayout>
-</com.google.android.material.card.MaterialCardView>
+</FrameLayout>

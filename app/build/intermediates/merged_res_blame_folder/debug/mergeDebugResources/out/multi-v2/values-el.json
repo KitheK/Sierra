@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.sierra.app-mergeDebugResources-55:/values-el/values-el.xml",
+            "outputFile": "com.example.sierra.app-mergeDebugResources-65:/values-el/values-el.xml",
             "map": [
                 {
                     "source": "C:\\Users\\USER\\.gradle\\caches\\transforms-4\\5535ee58b9afecc2e1e09499e2ecb722\\transformed\\preference-1.2.1\\res\\values-el\\values-el.xml",
@@ -18,6 +18,23 @@
                         "startOffsets": "6214,6353,11445,11619,11948,12117,12202",
                         "endColumns": "72,86,82,141,168,84,79",
                         "endOffsets": "6282,6435,11523,11756,12112,12197,12277"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\USER\\.gradle\\caches\\transforms-4\\061b3594c33ec5051f1ffcf72db62d20\\transformed\\jetified-play-services-base-18.5.0\\res\\values-el\\values.xml",
+                    "from": {
+                        "startLines": "4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20",
+                        "startColumns": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+                        "startOffsets": "193,300,482,610,717,894,1015,1129,1230,1415,1519,1685,1810,1984,2125,2190,2248",
+                        "endColumns": "106,181,127,106,176,120,113,100,184,103,165,124,173,140,64,57,78",
+                        "endOffsets": "299,481,609,716,893,1014,1128,1229,1414,1518,1684,1809,1983,2124,2189,2247,2326"
+                    },
+                    "to": {
+                        "startLines": "41,42,43,44,45,46,47,48,50,51,52,53,54,55,56,57,58",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "3848,3959,4145,4277,4388,4569,4694,4812,5081,5270,5378,5548,5677,5855,6000,6069,6131",
+                        "endColumns": "110,185,131,110,180,124,117,104,188,107,169,128,177,144,68,61,82",
+                        "endOffsets": "3954,4140,4272,4383,4564,4689,4807,4912,5265,5373,5543,5672,5850,5995,6064,6126,6209"
                     }
                 },
                 {
@@ -55,7 +72,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\USER\\.gradle\\caches\\transforms-4\\12b44ef0da654870b811e5bbb562d6bf\\transformed\\jetified-play-services-basement-18.3.0\\res\\values-el\\values.xml",
+                    "source": "C:\\Users\\USER\\.gradle\\caches\\transforms-4\\e3b60a5e35aab00860b95c7e3e4efb61\\transformed\\jetified-play-services-basement-18.4.0\\res\\values-el\\values.xml",
                     "from": {
                         "startLines": "4",
                         "startColumns": "0",
@@ -86,23 +103,6 @@
                         "startOffsets": "11206,11323",
                         "endColumns": "116,121",
                         "endOffsets": "11318,11440"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\USER\\.gradle\\caches\\transforms-4\\4cbbf372246f019948a79edd602c1fe6\\transformed\\jetified-play-services-base-18.1.0\\res\\values-el\\values.xml",
-                    "from": {
-                        "startLines": "4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20",
-                        "startColumns": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
-                        "startOffsets": "193,300,482,610,717,894,1015,1129,1230,1415,1519,1685,1810,1984,2125,2190,2248",
-                        "endColumns": "106,181,127,106,176,120,113,100,184,103,165,124,173,140,64,57,78",
-                        "endOffsets": "299,481,609,716,893,1014,1128,1229,1414,1518,1684,1809,1983,2124,2189,2247,2326"
-                    },
-                    "to": {
-                        "startLines": "41,42,43,44,45,46,47,48,50,51,52,53,54,55,56,57,58",
-                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
-                        "startOffsets": "3848,3959,4145,4277,4388,4569,4694,4812,5081,5270,5378,5548,5677,5855,6000,6069,6131",
-                        "endColumns": "110,185,131,110,180,124,117,104,188,107,169,128,177,144,68,61,82",
-                        "endOffsets": "3954,4140,4272,4383,4564,4689,4807,4912,5265,5373,5543,5672,5850,5995,6064,6126,6209"
                     }
                 },
                 {

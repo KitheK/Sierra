@@ -1,9 +1,9 @@
 plugins {
     id 'com.android.application'
-    // Ensure the Google Services plugin is applied
     id 'com.google.gms.google-services'
     id 'androidx.navigation.safeargs'
 }
+
 android {
     namespace = 'com.example.sierra'
     compileSdk = 34
@@ -16,6 +16,11 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false
+        }
     }
 
     buildTypes {
@@ -31,11 +36,10 @@ android {
 }
 
 dependencies {
-
-
     implementation platform('com.google.firebase:firebase-bom:33.1.0')
     implementation 'com.google.firebase:firebase-analytics'
-    // AndroidX Core
+    
+    // AndroidX Core & UI
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'com.google.android.material:material:1.11.0'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
@@ -57,13 +61,13 @@ dependencies {
     annotationProcessor 'androidx.room:room-compiler:2.6.1'
     testImplementation "androidx.room:room-testing:2.6.1"
 
-    // Maps - osmdroid (OpenStreetMap)
-    implementation 'org.osmdroid:osmdroid-android:6.1.18'
+    // Maps - Mapbox (ndk27 variant for 16KB page size compatibility)
+    implementation 'com.mapbox.maps:android-ndk27:11.8.0'
 
     // Location Services
     implementation 'com.google.android.gms:play-services-location:21.1.0'
 
-    // Gson for JSON serialization
+    // Gson for JSON serialization (Used for saving activity paths)
     implementation 'com.google.code.gson:gson:2.10.1'
 
     // Glide for image loading

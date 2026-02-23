@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.sierra.app-mergeDebugResources-55:/values-port/values-port.xml",
+            "outputFile": "com.example.sierra.app-mergeDebugResources-65:/values-port/values-port.xml",
             "map": [
                 {
                     "source": "C:\\Users\\USER\\.gradle\\caches\\transforms-4\\d082e9e0691935064cd05d3bb836b890\\transformed\\appcompat-1.6.1\\res\\values-port\\values-port.xml",

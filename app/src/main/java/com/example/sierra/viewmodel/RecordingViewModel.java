@@ -9,7 +9,7 @@ import com.example.sierra.data.entity.ActivityEntity;
 import com.example.sierra.data.repository.ActivityRepository;
 import com.example.sierra.data.repository.UserRepository;
 import com.example.sierra.data.converter.Converters;
-import org.osmdroid.util.GeoPoint;
+import com.example.sierra.util.LatLng;
 import java.util.List;
 
 public class RecordingViewModel extends AndroidViewModel {
@@ -64,19 +64,19 @@ public class RecordingViewModel extends AndroidViewModel {
     }
 
     public void saveActivity(String name, long durationMillis, double distanceMeters,
-                             double paceMinPerKm, List<GeoPoint> pathPoints, String type) {
+                             double paceMinPerKm, List<LatLng> pathPoints, String type) {
         ActivityEntity activity = new ActivityEntity();
         activity.name = name;
         activity.activityType = type;
         activity.durationMillis = durationMillis;
         activity.distanceMeters = distanceMeters;
         activity.averagePaceMinPerKm = paceMinPerKm;
-        activity.pathJson = Converters.fromGeoPointList(pathPoints);
+        activity.pathJson = Converters.fromLatLngList(pathPoints);
 
         if (!pathPoints.isEmpty()) {
-            GeoPoint start = pathPoints.get(0);
-            activity.startLat = start.getLatitude();
-            activity.startLng = start.getLongitude();
+            LatLng start = pathPoints.get(0);
+            activity.startLat = start.latitude;
+            activity.startLng = start.longitude;
         }
 
         activity.endTime = System.currentTimeMillis();

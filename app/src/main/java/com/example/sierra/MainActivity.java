@@ -1,7 +1,6 @@
 package com.example.sierra;
 
 import android.Manifest;
-import android.content.Context;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
@@ -11,12 +10,10 @@ import androidx.core.content.ContextCompat;
 import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.NavigationUI;
-import androidx.preference.PreferenceManager;
 
 import com.example.sierra.data.repository.RouteRepository;
 import com.example.sierra.data.repository.UserRepository;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
-import org.osmdroid.config.Configuration;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,23 +23,16 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // --- STEP 3: OSMDROID CONFIGURATION ---
-        Context ctx = getApplicationContext();
-        Configuration.getInstance().load(ctx, PreferenceManager.getDefaultSharedPreferences(ctx));
-        Configuration.getInstance().setUserAgentValue(getPackageName());
-
         setContentView(R.layout.activity_main);
 
-        // Initialize and ensure basic data
         UserRepository userRepository = new UserRepository(getApplication());
         userRepository.ensureDefaultProfile();
-        
+
         RouteRepository routeRepository = new RouteRepository(getApplication());
         routeRepository.seedSampleData();
 
         BottomNavigationView navView = findViewById(R.id.bottom_navigation);
-        
-        // Correct way to get NavController with FragmentContainerView to avoid crashes
+
         NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager()
                 .findFragmentById(R.id.nav_host_fragment);
         if (navHostFragment != null) {
@@ -50,7 +40,6 @@ public class MainActivity extends AppCompatActivity {
             NavigationUI.setupWithNavController(navView, navController);
         }
 
-        // --- STEP 2: RUNTIME PERMISSIONS ---
         checkAndRequestPermissions();
     }
 
@@ -72,7 +61,7 @@ public class MainActivity extends AppCompatActivity {
         }
 
         if (!listPermissionsNeeded.isEmpty()) {
-            ActivityCompat.requestPermissions(this, 
+            ActivityCompat.requestPermissions(this,
                     listPermissionsNeeded.toArray(new String[0]), 1);
         }
     }

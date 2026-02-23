@@ -39,7 +39,7 @@ public final class RouteDao_Impl implements RouteDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "INSERT OR ABORT INTO `routes` (`id`,`name`,`description`,`difficulty`,`activityType`,`distanceMeters`,`estimatedTimeMinutes`,`elevationGainMeters`,`polylineJson`,`startLat`,`startLng`,`locationName`,`rating`,`ratingCount`,`createdAt`,`updatedAt`,`isDraft`,`isPublished`,`creatorName`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+        return "INSERT OR ABORT INTO `routes` (`id`,`name`,`description`,`difficulty`,`activityType`,`distanceMeters`,`estimatedTimeMinutes`,`elevationGainMeters`,`polylineJson`,`waypointsJson`,`startLat`,`startLng`,`locationName`,`rating`,`ratingCount`,`createdAt`,`updatedAt`,`isDraft`,`isPublished`,`creatorName`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
       }
 
       @Override
@@ -74,25 +74,30 @@ public final class RouteDao_Impl implements RouteDao {
         } else {
           statement.bindString(9, entity.polylineJson);
         }
-        statement.bindDouble(10, entity.startLat);
-        statement.bindDouble(11, entity.startLng);
-        if (entity.locationName == null) {
-          statement.bindNull(12);
+        if (entity.waypointsJson == null) {
+          statement.bindNull(10);
         } else {
-          statement.bindString(12, entity.locationName);
+          statement.bindString(10, entity.waypointsJson);
         }
-        statement.bindDouble(13, entity.rating);
-        statement.bindLong(14, entity.ratingCount);
-        statement.bindLong(15, entity.createdAt);
-        statement.bindLong(16, entity.updatedAt);
-        final int _tmp = entity.isDraft ? 1 : 0;
-        statement.bindLong(17, _tmp);
-        final int _tmp_1 = entity.isPublished ? 1 : 0;
-        statement.bindLong(18, _tmp_1);
-        if (entity.creatorName == null) {
-          statement.bindNull(19);
+        statement.bindDouble(11, entity.startLat);
+        statement.bindDouble(12, entity.startLng);
+        if (entity.locationName == null) {
+          statement.bindNull(13);
         } else {
-          statement.bindString(19, entity.creatorName);
+          statement.bindString(13, entity.locationName);
+        }
+        statement.bindDouble(14, entity.rating);
+        statement.bindLong(15, entity.ratingCount);
+        statement.bindLong(16, entity.createdAt);
+        statement.bindLong(17, entity.updatedAt);
+        final int _tmp = entity.isDraft ? 1 : 0;
+        statement.bindLong(18, _tmp);
+        final int _tmp_1 = entity.isPublished ? 1 : 0;
+        statement.bindLong(19, _tmp_1);
+        if (entity.creatorName == null) {
+          statement.bindNull(20);
+        } else {
+          statement.bindString(20, entity.creatorName);
         }
       }
     };
@@ -113,7 +118,7 @@ public final class RouteDao_Impl implements RouteDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "UPDATE OR ABORT `routes` SET `id` = ?,`name` = ?,`description` = ?,`difficulty` = ?,`activityType` = ?,`distanceMeters` = ?,`estimatedTimeMinutes` = ?,`elevationGainMeters` = ?,`polylineJson` = ?,`startLat` = ?,`startLng` = ?,`locationName` = ?,`rating` = ?,`ratingCount` = ?,`createdAt` = ?,`updatedAt` = ?,`isDraft` = ?,`isPublished` = ?,`creatorName` = ? WHERE `id` = ?";
+        return "UPDATE OR ABORT `routes` SET `id` = ?,`name` = ?,`description` = ?,`difficulty` = ?,`activityType` = ?,`distanceMeters` = ?,`estimatedTimeMinutes` = ?,`elevationGainMeters` = ?,`polylineJson` = ?,`waypointsJson` = ?,`startLat` = ?,`startLng` = ?,`locationName` = ?,`rating` = ?,`ratingCount` = ?,`createdAt` = ?,`updatedAt` = ?,`isDraft` = ?,`isPublished` = ?,`creatorName` = ? WHERE `id` = ?";
       }
 
       @Override
@@ -148,27 +153,32 @@ public final class RouteDao_Impl implements RouteDao {
         } else {
           statement.bindString(9, entity.polylineJson);
         }
-        statement.bindDouble(10, entity.startLat);
-        statement.bindDouble(11, entity.startLng);
+        if (entity.waypointsJson == null) {
+          statement.bindNull(10);
+        } else {
+          statement.bindString(10, entity.waypointsJson);
+        }
+        statement.bindDouble(11, entity.startLat);
+        statement.bindDouble(12, entity.startLng);
         if (entity.locationName == null) {
-          statement.bindNull(12);
+          statement.bindNull(13);
         } else {
-          statement.bindString(12, entity.locationName);
+          statement.bindString(13, entity.locationName);
         }
-        statement.bindDouble(13, entity.rating);
-        statement.bindLong(14, entity.ratingCount);
-        statement.bindLong(15, entity.createdAt);
-        statement.bindLong(16, entity.updatedAt);
+        statement.bindDouble(14, entity.rating);
+        statement.bindLong(15, entity.ratingCount);
+        statement.bindLong(16, entity.createdAt);
+        statement.bindLong(17, entity.updatedAt);
         final int _tmp = entity.isDraft ? 1 : 0;
-        statement.bindLong(17, _tmp);
+        statement.bindLong(18, _tmp);
         final int _tmp_1 = entity.isPublished ? 1 : 0;
-        statement.bindLong(18, _tmp_1);
+        statement.bindLong(19, _tmp_1);
         if (entity.creatorName == null) {
-          statement.bindNull(19);
+          statement.bindNull(20);
         } else {
-          statement.bindString(19, entity.creatorName);
+          statement.bindString(20, entity.creatorName);
         }
-        statement.bindLong(20, entity.id);
+        statement.bindLong(21, entity.id);
       }
     };
   }
@@ -229,6 +239,7 @@ public final class RouteDao_Impl implements RouteDao {
           final int _cursorIndexOfEstimatedTimeMinutes = CursorUtil.getColumnIndexOrThrow(_cursor, "estimatedTimeMinutes");
           final int _cursorIndexOfElevationGainMeters = CursorUtil.getColumnIndexOrThrow(_cursor, "elevationGainMeters");
           final int _cursorIndexOfPolylineJson = CursorUtil.getColumnIndexOrThrow(_cursor, "polylineJson");
+          final int _cursorIndexOfWaypointsJson = CursorUtil.getColumnIndexOrThrow(_cursor, "waypointsJson");
           final int _cursorIndexOfStartLat = CursorUtil.getColumnIndexOrThrow(_cursor, "startLat");
           final int _cursorIndexOfStartLng = CursorUtil.getColumnIndexOrThrow(_cursor, "startLng");
           final int _cursorIndexOfLocationName = CursorUtil.getColumnIndexOrThrow(_cursor, "locationName");
@@ -271,6 +282,11 @@ public final class RouteDao_Impl implements RouteDao {
               _item.polylineJson = null;
             } else {
               _item.polylineJson = _cursor.getString(_cursorIndexOfPolylineJson);
+            }
+            if (_cursor.isNull(_cursorIndexOfWaypointsJson)) {
+              _item.waypointsJson = null;
+            } else {
+              _item.waypointsJson = _cursor.getString(_cursorIndexOfWaypointsJson);
             }
             _item.startLat = _cursor.getDouble(_cursorIndexOfStartLat);
             _item.startLng = _cursor.getDouble(_cursorIndexOfStartLng);
@@ -328,6 +344,7 @@ public final class RouteDao_Impl implements RouteDao {
           final int _cursorIndexOfEstimatedTimeMinutes = CursorUtil.getColumnIndexOrThrow(_cursor, "estimatedTimeMinutes");
           final int _cursorIndexOfElevationGainMeters = CursorUtil.getColumnIndexOrThrow(_cursor, "elevationGainMeters");
           final int _cursorIndexOfPolylineJson = CursorUtil.getColumnIndexOrThrow(_cursor, "polylineJson");
+          final int _cursorIndexOfWaypointsJson = CursorUtil.getColumnIndexOrThrow(_cursor, "waypointsJson");
           final int _cursorIndexOfStartLat = CursorUtil.getColumnIndexOrThrow(_cursor, "startLat");
           final int _cursorIndexOfStartLng = CursorUtil.getColumnIndexOrThrow(_cursor, "startLng");
           final int _cursorIndexOfLocationName = CursorUtil.getColumnIndexOrThrow(_cursor, "locationName");
@@ -370,6 +387,11 @@ public final class RouteDao_Impl implements RouteDao {
               _item.polylineJson = null;
             } else {
               _item.polylineJson = _cursor.getString(_cursorIndexOfPolylineJson);
+            }
+            if (_cursor.isNull(_cursorIndexOfWaypointsJson)) {
+              _item.waypointsJson = null;
+            } else {
+              _item.waypointsJson = _cursor.getString(_cursorIndexOfWaypointsJson);
             }
             _item.startLat = _cursor.getDouble(_cursorIndexOfStartLat);
             _item.startLng = _cursor.getDouble(_cursorIndexOfStartLng);
@@ -427,6 +449,7 @@ public final class RouteDao_Impl implements RouteDao {
           final int _cursorIndexOfEstimatedTimeMinutes = CursorUtil.getColumnIndexOrThrow(_cursor, "estimatedTimeMinutes");
           final int _cursorIndexOfElevationGainMeters = CursorUtil.getColumnIndexOrThrow(_cursor, "elevationGainMeters");
           final int _cursorIndexOfPolylineJson = CursorUtil.getColumnIndexOrThrow(_cursor, "polylineJson");
+          final int _cursorIndexOfWaypointsJson = CursorUtil.getColumnIndexOrThrow(_cursor, "waypointsJson");
           final int _cursorIndexOfStartLat = CursorUtil.getColumnIndexOrThrow(_cursor, "startLat");
           final int _cursorIndexOfStartLng = CursorUtil.getColumnIndexOrThrow(_cursor, "startLng");
           final int _cursorIndexOfLocationName = CursorUtil.getColumnIndexOrThrow(_cursor, "locationName");
@@ -469,6 +492,11 @@ public final class RouteDao_Impl implements RouteDao {
               _item.polylineJson = null;
             } else {
               _item.polylineJson = _cursor.getString(_cursorIndexOfPolylineJson);
+            }
+            if (_cursor.isNull(_cursorIndexOfWaypointsJson)) {
+              _item.waypointsJson = null;
+            } else {
+              _item.waypointsJson = _cursor.getString(_cursorIndexOfWaypointsJson);
             }
             _item.startLat = _cursor.getDouble(_cursorIndexOfStartLat);
             _item.startLng = _cursor.getDouble(_cursorIndexOfStartLng);
@@ -528,6 +556,7 @@ public final class RouteDao_Impl implements RouteDao {
           final int _cursorIndexOfEstimatedTimeMinutes = CursorUtil.getColumnIndexOrThrow(_cursor, "estimatedTimeMinutes");
           final int _cursorIndexOfElevationGainMeters = CursorUtil.getColumnIndexOrThrow(_cursor, "elevationGainMeters");
           final int _cursorIndexOfPolylineJson = CursorUtil.getColumnIndexOrThrow(_cursor, "polylineJson");
+          final int _cursorIndexOfWaypointsJson = CursorUtil.getColumnIndexOrThrow(_cursor, "waypointsJson");
           final int _cursorIndexOfStartLat = CursorUtil.getColumnIndexOrThrow(_cursor, "startLat");
           final int _cursorIndexOfStartLng = CursorUtil.getColumnIndexOrThrow(_cursor, "startLng");
           final int _cursorIndexOfLocationName = CursorUtil.getColumnIndexOrThrow(_cursor, "locationName");
@@ -569,6 +598,11 @@ public final class RouteDao_Impl implements RouteDao {
               _result.polylineJson = null;
             } else {
               _result.polylineJson = _cursor.getString(_cursorIndexOfPolylineJson);
+            }
+            if (_cursor.isNull(_cursorIndexOfWaypointsJson)) {
+              _result.waypointsJson = null;
+            } else {
+              _result.waypointsJson = _cursor.getString(_cursorIndexOfWaypointsJson);
             }
             _result.startLat = _cursor.getDouble(_cursorIndexOfStartLat);
             _result.startLng = _cursor.getDouble(_cursorIndexOfStartLng);
@@ -633,6 +667,7 @@ public final class RouteDao_Impl implements RouteDao {
           final int _cursorIndexOfEstimatedTimeMinutes = CursorUtil.getColumnIndexOrThrow(_cursor, "estimatedTimeMinutes");
           final int _cursorIndexOfElevationGainMeters = CursorUtil.getColumnIndexOrThrow(_cursor, "elevationGainMeters");
           final int _cursorIndexOfPolylineJson = CursorUtil.getColumnIndexOrThrow(_cursor, "polylineJson");
+          final int _cursorIndexOfWaypointsJson = CursorUtil.getColumnIndexOrThrow(_cursor, "waypointsJson");
           final int _cursorIndexOfStartLat = CursorUtil.getColumnIndexOrThrow(_cursor, "startLat");
           final int _cursorIndexOfStartLng = CursorUtil.getColumnIndexOrThrow(_cursor, "startLng");
           final int _cursorIndexOfLocationName = CursorUtil.getColumnIndexOrThrow(_cursor, "locationName");
@@ -675,6 +710,11 @@ public final class RouteDao_Impl implements RouteDao {
               _item.polylineJson = null;
             } else {
               _item.polylineJson = _cursor.getString(_cursorIndexOfPolylineJson);
+            }
+            if (_cursor.isNull(_cursorIndexOfWaypointsJson)) {
+              _item.waypointsJson = null;
+            } else {
+              _item.waypointsJson = _cursor.getString(_cursorIndexOfWaypointsJson);
             }
             _item.startLat = _cursor.getDouble(_cursorIndexOfStartLat);
             _item.startLng = _cursor.getDouble(_cursorIndexOfStartLng);
@@ -744,6 +784,7 @@ public final class RouteDao_Impl implements RouteDao {
           final int _cursorIndexOfEstimatedTimeMinutes = CursorUtil.getColumnIndexOrThrow(_cursor, "estimatedTimeMinutes");
           final int _cursorIndexOfElevationGainMeters = CursorUtil.getColumnIndexOrThrow(_cursor, "elevationGainMeters");
           final int _cursorIndexOfPolylineJson = CursorUtil.getColumnIndexOrThrow(_cursor, "polylineJson");
+          final int _cursorIndexOfWaypointsJson = CursorUtil.getColumnIndexOrThrow(_cursor, "waypointsJson");
           final int _cursorIndexOfStartLat = CursorUtil.getColumnIndexOrThrow(_cursor, "startLat");
           final int _cursorIndexOfStartLng = CursorUtil.getColumnIndexOrThrow(_cursor, "startLng");
           final int _cursorIndexOfLocationName = CursorUtil.getColumnIndexOrThrow(_cursor, "locationName");
@@ -786,6 +827,11 @@ public final class RouteDao_Impl implements RouteDao {
               _item.polylineJson = null;
             } else {
               _item.polylineJson = _cursor.getString(_cursorIndexOfPolylineJson);
+            }
+            if (_cursor.isNull(_cursorIndexOfWaypointsJson)) {
+              _item.waypointsJson = null;
+            } else {
+              _item.waypointsJson = _cursor.getString(_cursorIndexOfWaypointsJson);
             }
             _item.startLat = _cursor.getDouble(_cursorIndexOfStartLat);
             _item.startLng = _cursor.getDouble(_cursorIndexOfStartLng);

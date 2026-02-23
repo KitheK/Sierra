@@ -8,50 +8,66 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
-import android.preference.PreferenceManager;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.sierra.data.converter.Converters;
 import com.example.sierra.data.entity.ActivityEntity;
 import com.example.sierra.data.repository.ActivityRepository;
 import com.example.sierra.service.TrackingService;
+import com.example.sierra.util.LatLng;
 import com.example.sierra.util.LocationHelper;
-import com.google.android.material.chip.Chip;
-import com.google.android.material.chip.ChipGroup;
+import com.example.sierra.util.MapboxHelper;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
-import com.google.gson.Gson;
-import org.osmdroid.config.Configuration;
-import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
-import org.osmdroid.util.GeoPoint;
-import org.osmdroid.views.MapView;
-import org.osmdroid.views.overlay.Polyline;
+import com.mapbox.maps.MapView;
+
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class RecordFragment extends Fragment {
 
     private boolean isRecording = false;
     private MapView mapView;
-    private TextView tvDuration;
-    private TextView tvDistance;
-    private TextView tvPace;
-    private TextView tvStartLabel;
-    private TextView tvGpsStatus;
+    private MapboxHelper mapHelper;
+    private TextView tvDuration, tvDistance, tvPace, tvStartLabel, tvGpsStatus;
     private FloatingActionButton fabStartStop;
+    private RecyclerView rvActivityChips;
     private LocationHelper locationHelper;
-    private Polyline trackingLine;
     private TrackingService trackingService;
     private ActivityRepository activityRepository;
-    private ChipGroup chipGroupType;
     private boolean serviceBound = false;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
+
+    private static final String TRACKING_LINE_ID = "tracking";
+
+    private int selectedChipIndex = 1; // default = Run
+    private List<ActivityChip> activityChips;
+
+    static class ActivityChip {
+        String name;
+        int iconRes;
+
+        ActivityChip(String name, int iconRes) {
+            this.name = name;
+            this.iconRes = iconRes;
+        }
+    }
 
     private final ServiceConnection serviceConnection = new ServiceConnection() {
         @Override
@@ -66,12 +82,11 @@ public class RecordFragment extends Fragment {
 
             trackingService.setListener(new TrackingService.TrackingListener() {
                 @Override
-                public void onLocationUpdate(GeoPoint point, List<GeoPoint> path) {
+                public void onLocationUpdate(LatLng point, List<LatLng> path) {
                     mainHandler.post(() -> {
-                        if (mapView != null) {
-                            trackingLine.setPoints(path);
-                            mapView.getController().animateTo(point);
-                            mapView.invalidate();
+                        if (mapHelper != null) {
+                            mapHelper.updateLineData(TRACKING_LINE_ID, path);
+                            mapHelper.animateTo(point);
                         }
                     });
                 }
@@ -92,23 +107,15 @@ public class RecordFragment extends Fragment {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        Configuration.getInstance().load(requireContext(),
-                PreferenceManager.getDefaultSharedPreferences(requireContext()));
-
         View view = inflater.inflate(R.layout.fragment_record, container, false);
 
         activityRepository = new ActivityRepository(requireActivity().getApplication());
 
         mapView = view.findViewById(R.id.map_view);
-        mapView.setTileSource(TileSourceFactory.MAPNIK);
-        mapView.setMultiTouchControls(true);
-        mapView.getController().setZoom(15.0);
-        mapView.getController().setCenter(new GeoPoint(47.6062, -122.3321));
-
-        trackingLine = new Polyline();
-        trackingLine.getOutlinePaint().setColor(requireContext().getResources().getColor(R.color.primary));
-        trackingLine.getOutlinePaint().setStrokeWidth(10f);
-        mapView.getOverlayManager().add(trackingLine);
+        mapHelper = new MapboxHelper(mapView);
+        mapHelper.initialize(47.6062, -122.3321, 15.0, () ->
+            mapHelper.addLineSourceAndLayer(TRACKING_LINE_ID, "#2C5926", 10.0)
+        );
 
         tvDuration = view.findViewById(R.id.tv_duration);
         tvDistance = view.findViewById(R.id.tv_distance);
@@ -116,7 +123,7 @@ public class RecordFragment extends Fragment {
         tvStartLabel = view.findViewById(R.id.tv_start_label);
         tvGpsStatus = view.findViewById(R.id.tv_gps_status);
         fabStartStop = view.findViewById(R.id.fab_start_stop);
-        chipGroupType = view.findViewById(R.id.chip_group_type);
+        rvActivityChips = view.findViewById(R.id.rv_activity_chips);
 
         ImageButton btnSettings = view.findViewById(R.id.btn_settings);
         ImageButton btnLayers = view.findViewById(R.id.btn_layers);
@@ -130,6 +137,9 @@ public class RecordFragment extends Fragment {
 
         locationHelper = new LocationHelper(requireContext());
 
+        buildActivityChips();
+        setupChipRecyclerView();
+
         fabStartStop.setOnClickListener(v -> toggleRecording());
 
         centerOnUserLocation();
@@ -137,16 +147,40 @@ public class RecordFragment extends Fragment {
         return view;
     }
 
+    private void buildActivityChips() {
+        activityChips = Arrays.asList(
+            new ActivityChip("Walk",  R.drawable.ic_hiking),
+            new ActivityChip("Run",   R.drawable.ic_run),
+            new ActivityChip("Bike",  R.drawable.ic_bike),
+            new ActivityChip("Hike",  R.drawable.ic_nature)
+        );
+    }
+
+    private void setupChipRecyclerView() {
+        rvActivityChips.setLayoutManager(
+                new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false));
+        rvActivityChips.setAdapter(new ChipAdapter());
+        updateFabForActivity();
+    }
+
+    private void updateFabForActivity() {
+        if (isRecording) return;
+        ActivityChip selected = activityChips.get(selectedChipIndex);
+        fabStartStop.setImageResource(selected.iconRes);
+        tvStartLabel.setText("TAP TO " + selected.name.toUpperCase());
+    }
+
     private void showMapLayersDialog() {
-        String[] layers = {"Standard", "Transportation", "Topographical"};
+        String[] layers = {"Standard", "Outdoors", "Satellite"};
         new AlertDialog.Builder(requireContext())
                 .setTitle("Select Map Layer")
                 .setItems(layers, (dialog, which) -> {
-                    switch (which) {
-                        case 0: mapView.setTileSource(TileSourceFactory.MAPNIK); break;
-                        case 1: mapView.setTileSource(TileSourceFactory.OpenTopo); break;
-                        case 2: mapView.setTileSource(TileSourceFactory.USGS_SAT); break;
-                    }
+                    mapHelper.getMapboxMap().loadStyle(
+                            which == 0 ? "mapbox://styles/mapbox/standard" :
+                            which == 1 ? "mapbox://styles/mapbox/outdoors-v12" :
+                                         "mapbox://styles/mapbox/satellite-streets-v12",
+                            style -> mapHelper.addLineSourceAndLayer(TRACKING_LINE_ID, "#2C5926", 10.0)
+                    );
                 })
                 .show();
     }
@@ -156,16 +190,16 @@ public class RecordFragment extends Fragment {
             tvGpsStatus.setText("GPS READY");
             locationHelper.getLastKnownLocation(new LocationHelper.LocationListener() {
                 @Override
-                public void onLocationReceived(GeoPoint point) {
-                    if (mapView != null) {
-                        mapView.getController().animateTo(point);
+                public void onLocationReceived(LatLng point) {
+                    if (mapHelper != null) {
+                        mapHelper.animateTo(point);
                         tvGpsStatus.setText("GPS STRONG");
                     }
                 }
 
                 @Override
                 public void onLocationError(String error) {
-                    tvGpsStatus.setText("GPS SEARCHING...");
+                    tvGpsStatus.setText("GPS SEARCHING");
                 }
             });
         } else {
@@ -188,8 +222,10 @@ public class RecordFragment extends Fragment {
     }
 
     private void startRecording() {
-        tvStartLabel.setText("STOP ACTIVITY");
-        fabStartStop.setImageResource(R.drawable.ic_close);
+        tvStartLabel.setText("RECORDING...");
+        fabStartStop.setImageResource(R.drawable.ic_stop);
+        fabStartStop.setBackgroundTintList(
+                ContextCompat.getColorStateList(requireContext(), R.color.error_red));
 
         Intent serviceIntent = new Intent(requireContext(), TrackingService.class);
         requireContext().startService(serviceIntent);
@@ -200,10 +236,10 @@ public class RecordFragment extends Fragment {
         if (serviceBound && trackingService != null) {
             long duration = trackingService.getElapsedTimeMillis();
             double distance = trackingService.getTotalDistanceMeters();
-            List<GeoPoint> path = trackingService.getPathPoints();
+            List<LatLng> path = trackingService.getPathPoints();
 
             if (distance > 10) {
-                showSaveDialog(duration, distance, path);
+                showSaveAndPublishDialog(duration, distance, path);
             } else {
                 Toast.makeText(getContext(), "Activity too short to save", Toast.LENGTH_SHORT).show();
                 finalizeStop();
@@ -213,48 +249,55 @@ public class RecordFragment extends Fragment {
         }
     }
 
-    private void showSaveDialog(long duration, double distance, List<GeoPoint> path) {
+    private void showSaveAndPublishDialog(long duration, double distance, List<LatLng> path) {
         new AlertDialog.Builder(requireContext())
-                .setTitle("Save Activity")
-                .setMessage("Great job! Do you want to save this activity to your profile?")
-                .setPositiveButton("Save", (dialog, which) -> {
-                    saveActivity(duration, distance, path);
+                .setTitle("Save & Publish")
+                .setMessage("Great job! Do you want to save this activity and publish it as a route?")
+                .setPositiveButton("Save & Publish", (dialog, which) -> {
+                    saveAndNavigateToPublish(duration, distance, path);
                     finalizeStop();
                 })
-                .setNegativeButton("Discard", (dialog, which) -> {
-                    finalizeStop();
-                })
+                .setNegativeButton("Discard", (dialog, which) -> finalizeStop())
                 .setCancelable(false)
                 .show();
     }
 
-    private void saveActivity(long duration, double distance, List<GeoPoint> path) {
+    private void saveAndNavigateToPublish(long duration, double distance, List<LatLng> path) {
         ActivityEntity activity = new ActivityEntity();
         activity.durationMillis = duration;
         activity.distanceMeters = distance;
         activity.startTime = System.currentTimeMillis() - duration;
         activity.endTime = System.currentTimeMillis();
-        
-        int checkedId = chipGroupType.getCheckedChipId();
-        Chip chip = chipGroupType.findViewById(checkedId);
-        activity.activityType = (chip != null) ? chip.getText().toString() : "Run";
-        activity.name = activity.activityType + " on " + new java.text.SimpleDateFormat("MMM dd, yyyy").format(new java.util.Date());
+
+        String type = activityChips.get(selectedChipIndex).name;
+        activity.activityType = type;
 
         if (!path.isEmpty()) {
-            activity.startLat = path.get(0).getLatitude();
-            activity.startLng = path.get(0).getLongitude();
-            activity.pathJson = new Gson().toJson(path);
+            activity.startLat = path.get(0).latitude;
+            activity.startLng = path.get(0).longitude;
+            activity.pathJson = Converters.fromLatLngList(path);
         }
 
         activityRepository.insert(activity, id -> {
-            mainHandler.post(() -> Toast.makeText(getContext(), "Activity saved!", Toast.LENGTH_SHORT).show());
+            mainHandler.post(() -> {
+                if (getActivity() != null) {
+                    Intent intent = new Intent(getActivity(), CreateRouteActivity.class);
+                    intent.putExtra(CreateRouteActivity.EXTRA_RECORDED_PATH, activity.pathJson);
+                    intent.putExtra(CreateRouteActivity.EXTRA_DURATION_MS, duration);
+                    intent.putExtra(CreateRouteActivity.EXTRA_DISTANCE_M, distance);
+                    intent.putExtra(CreateRouteActivity.EXTRA_ACTIVITY_TYPE, type);
+                    intent.putExtra(CreateRouteActivity.EXTRA_ACTIVITY_ID, id);
+                    startActivity(intent);
+                }
+            });
         });
     }
 
     private void finalizeStop() {
-        tvStartLabel.setText("START ACTIVITY");
-        fabStartStop.setImageResource(R.drawable.ic_run);
         isRecording = false;
+        fabStartStop.setBackgroundTintList(
+                ContextCompat.getColorStateList(requireContext(), R.color.primary));
+        updateFabForActivity();
 
         if (serviceBound && trackingService != null) {
             trackingService.stopTracking();
@@ -265,15 +308,14 @@ public class RecordFragment extends Fragment {
         }
 
         resetStats();
-        if (trackingLine != null) {
-            trackingLine.setPoints(new java.util.ArrayList<>());
-            mapView.invalidate();
+        if (mapHelper != null) {
+            mapHelper.updateLineData(TRACKING_LINE_ID, new ArrayList<>());
         }
     }
 
     private void updateUI(long elapsedMs, double distanceMeters, double paceMinPerKm) {
         if (tvDuration != null) tvDuration.setText(LocationHelper.formatDuration(elapsedMs));
-        if (tvDistance != null) tvDistance.setText(String.format("%.2f", distanceMeters / 1000.0));
+        if (tvDistance != null) tvDistance.setText(String.format("%.2f", distanceMeters / 1609.34));
         if (tvPace != null) tvPace.setText(LocationHelper.formatPace(paceMinPerKm));
     }
 
@@ -281,18 +323,6 @@ public class RecordFragment extends Fragment {
         if (tvDuration != null) tvDuration.setText("00:00:00");
         if (tvDistance != null) tvDistance.setText("0.00");
         if (tvPace != null) tvPace.setText("0'00\"");
-    }
-
-    @Override
-    public void onResume() {
-        super.onResume();
-        if (mapView != null) mapView.onResume();
-    }
-
-    @Override
-    public void onPause() {
-        super.onPause();
-        if (mapView != null) mapView.onPause();
     }
 
     @Override
@@ -305,5 +335,64 @@ public class RecordFragment extends Fragment {
             serviceBound = false;
         }
         if (locationHelper != null) locationHelper.stopLocationUpdates();
+    }
+
+    /* ──────────────────── Chip Adapter ──────────────────── */
+
+    private class ChipAdapter extends RecyclerView.Adapter<ChipAdapter.VH> {
+
+        @NonNull
+        @Override
+        public VH onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+            View v = LayoutInflater.from(parent.getContext())
+                    .inflate(R.layout.item_filter_chip, parent, false);
+            return new VH(v);
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull VH holder, int position) {
+            ActivityChip chip = activityChips.get(position);
+            boolean selected = position == selectedChipIndex;
+
+            holder.tvText.setText(chip.name);
+            holder.ivIcon.setImageResource(chip.iconRes);
+
+            if (selected) {
+                holder.container.setBackgroundResource(R.drawable.bg_chip_selected);
+                holder.tvText.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.white));
+                holder.ivIcon.setColorFilter(ContextCompat.getColor(holder.itemView.getContext(), R.color.white));
+            } else {
+                holder.container.setBackgroundResource(R.drawable.bg_chip_unselected);
+                holder.tvText.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.text_light));
+                holder.ivIcon.setColorFilter(ContextCompat.getColor(holder.itemView.getContext(), R.color.text_light));
+            }
+
+            holder.container.setOnClickListener(v -> {
+                if (isRecording) return;
+                int prev = selectedChipIndex;
+                selectedChipIndex = holder.getAdapterPosition();
+                notifyItemChanged(prev);
+                notifyItemChanged(selectedChipIndex);
+                updateFabForActivity();
+            });
+        }
+
+        @Override
+        public int getItemCount() {
+            return activityChips.size();
+        }
+
+        class VH extends RecyclerView.ViewHolder {
+            LinearLayout container;
+            ImageView ivIcon;
+            TextView tvText;
+
+            VH(@NonNull View itemView) {
+                super(itemView);
+                container = itemView.findViewById(R.id.chip_container);
+                ivIcon = itemView.findViewById(R.id.chip_icon);
+                tvText = itemView.findViewById(R.id.chip_text);
+            }
+        }
     }
 }

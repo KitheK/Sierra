@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.sierra.app-mergeDebugResources-55:/values-en-rXC/values-en-rXC.xml",
+            "outputFile": "com.example.sierra.app-mergeDebugResources-65:/values-en-rXC/values-en-rXC.xml",
             "map": [
                 {
                     "source": "C:\\Users\\USER\\.gradle\\caches\\transforms-4\\5535ee58b9afecc2e1e09499e2ecb722\\transformed\\preference-1.2.1\\res\\values-en-rXC\\values-en-rXC.xml",

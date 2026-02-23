@@ -1,222 +1,314 @@
 [
     {
-        "merged": "com.example.sierra.app-debug-57:/layout_item_activity.xml.flat",
-        "source": "com.example.sierra.app-main-59:/layout/item_activity.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\layout_item_trending_route.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_trending_route.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_ic_nature.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/ic_nature.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\layout_item_setting.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_setting.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/menu_bottom_nav_menu.xml.flat",
-        "source": "com.example.sierra.app-main-59:/menu/bottom_nav_menu.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_bg_status_badge.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\bg_status_badge.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_ic_notifications.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/ic_notifications.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_timer.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_timer.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_ic_near_me.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/ic_near_me.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_elevation.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_elevation.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/layout_activity_create_route.xml.flat",
-        "source": "com.example.sierra.app-main-59:/layout/activity_create_route.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\layout_activity_location_permission.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\activity_location_permission.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_ic_launcher_base.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/ic_launcher_base.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_people.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_people.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/layout_activity_recording.xml.flat",
-        "source": "com.example.sierra.app-main-59:/layout/activity_recording.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_person.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_person.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_ic_auto_gen.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/ic_auto_gen.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_bg_input.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\bg_input.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/layout_activity_location_permission.xml.flat",
-        "source": "com.example.sierra.app-main-59:/layout/activity_location_permission.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\layout_item_event.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_event.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/layout_activity_main.xml.flat",
-        "source": "com.example.sierra.app-main-59:/layout/activity_main.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\layout_fragment_home.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\fragment_home.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_ic_location.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/ic_location.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_launcher_base.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_launcher_base.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_bg_circle.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/bg_circle.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_draft.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_draft.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_ic_person.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/ic_person.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\layout_activity_recording.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\activity_recording.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_ic_close.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/ic_close.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_star.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_star.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/layout_fragment_settings.xml.flat",
-        "source": "com.example.sierra.app-main-59:/layout/fragment_settings.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\layout_activity_interests.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\activity_interests.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_ic_people.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/ic_people.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_heart_filled.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_heart_filled.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_bg_icon_rounded.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/bg_icon_rounded.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_profile.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_profile.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_ic_arrow_back.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/ic_arrow_back.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\layout_activity_route_details.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\activity_route_details.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_ic_add_circle.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/ic_add_circle.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\layout_item_featured_route.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_featured_route.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/layout_fragment_record.xml.flat",
-        "source": "com.example.sierra.app-main-59:/layout/fragment_record.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\navigation_nav_graph.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\navigation\\nav_graph.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_ic_undo.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/ic_undo.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\layout_item_interest.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_interest.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/layout_activity_interests.xml.flat",
-        "source": "com.example.sierra.app-main-59:/layout/activity_interests.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_bg_icon_rounded.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\bg_icon_rounded.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_ic_search.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/ic_search.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\layout_item_group.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_group.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/layout_activity_login.xml.flat",
-        "source": "com.example.sierra.app-main-59:/layout/activity_login.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\layout_activity_login.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\activity_login.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/layout_item_interest.xml.flat",
-        "source": "com.example.sierra.app-main-59:/layout/item_interest.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\layout_fragment_routes.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\fragment_routes.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/navigation_nav_graph.xml.flat",
-        "source": "com.example.sierra.app-main-59:/navigation/nav_graph.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_bg_circle.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\bg_circle.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_ic_explore.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/ic_explore.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\layout_item_stat.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_stat.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_ic_generic.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/ic_generic.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_bike.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_bike.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/layout_fragment_profile.xml.flat",
-        "source": "com.example.sierra.app-main-59:/layout/fragment_profile.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_distance.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_distance.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/layout_activity_welcome.xml.flat",
-        "source": "com.example.sierra.app-main-59:/layout/activity_welcome.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_search.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_search.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_ic_home.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/ic_home.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_public.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_public.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_ic_verified.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/ic_verified.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_generic.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_generic.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_bg_bottom_sheet.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/bg_bottom_sheet.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_verified.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_verified.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_ic_community.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/ic_community.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_notifications.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_notifications.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_bg_input.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/bg_input.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\activity_main.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_ic_routes.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/ic_routes.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_arrow_back.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_arrow_back.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/layout_fragment_home.xml.flat",
-        "source": "com.example.sierra.app-main-59:/layout/fragment_home.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_explore.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_explore.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/layout_item_event.xml.flat",
-        "source": "com.example.sierra.app-main-59:/layout/item_event.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_bg_bottom_sheet.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\bg_bottom_sheet.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_ic_hiking.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/ic_hiking.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_bg_map_placeholder.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\bg_map_placeholder.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_ic_run.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/ic_run.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_community.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_community.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/layout_item_route.xml.flat",
-        "source": "com.example.sierra.app-main-59:/layout/item_route.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_auto_gen.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_auto_gen.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/layout_fragment_routes.xml.flat",
-        "source": "com.example.sierra.app-main-59:/layout/fragment_routes.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_record.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_record.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_ic_record.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/ic_record.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\layout_fragment_record.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\fragment_record.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/layout_fragment_community.xml.flat",
-        "source": "com.example.sierra.app-main-59:/layout/fragment_community.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\layout_fragment_community.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\fragment_community.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_ic_check_circle.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/ic_check_circle.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_bg_difficulty_badge.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\bg_difficulty_badge.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_ic_profile.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/ic_profile.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_home.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_home.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/layout_bottom_sheet_route_details.xml.flat",
-        "source": "com.example.sierra.app-main-59:/layout/bottom_sheet_route_details.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_bg_rating_badge.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\bg_rating_badge.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/layout_activity_route_details.xml.flat",
-        "source": "com.example.sierra.app-main-59:/layout/activity_route_details.xml"
+        "merged": "com.example.sierra.app-debug-67:/layout_fragment_record.xml.flat",
+        "source": "com.example.sierra.app-main-69:/layout/fragment_record.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_bg_indicator.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/bg_indicator.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_hiking.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_hiking.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/layout_item_setting.xml.flat",
-        "source": "com.example.sierra.app-main-59:/layout/item_setting.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_close.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_close.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/drawable_ic_bike.xml.flat",
-        "source": "com.example.sierra.app-main-59:/drawable/ic_bike.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\layout_bottom_sheet_route_details.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\bottom_sheet_route_details.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/layout_item_feed_post.xml.flat",
-        "source": "com.example.sierra.app-main-59:/layout/item_feed_post.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_bg_card_unselected.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\bg_card_unselected.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/layout_item_group.xml.flat",
-        "source": "com.example.sierra.app-main-59:/layout/item_group.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\layout_item_filter_chip.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_filter_chip.xml"
     },
     {
-        "merged": "com.example.sierra.app-debug-57:/layout_item_stat.xml.flat",
-        "source": "com.example.sierra.app-main-59:/layout/item_stat.xml"
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_trending_up.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_trending_up.xml"
+    },
+    {
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\menu_bottom_nav_menu.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\menu\\bottom_nav_menu.xml"
+    },
+    {
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_add_circle.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_add_circle.xml"
+    },
+    {
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_heart_outline.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_heart_outline.xml"
+    },
+    {
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\layout_item_route.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_route.xml"
+    },
+    {
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\layout_fragment_settings.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\fragment_settings.xml"
+    },
+    {
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_check_circle.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_check_circle.xml"
+    },
+    {
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_nature.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_nature.xml"
+    },
+    {
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\layout_activity_welcome.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\activity_welcome.xml"
+    },
+    {
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\layout_fragment_profile.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\fragment_profile.xml"
+    },
+    {
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_bg_chip_selected.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\bg_chip_selected.xml"
+    },
+    {
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_undo.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_undo.xml"
+    },
+    {
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_near_me.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_near_me.xml"
+    },
+    {
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_bg_card_selected.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\bg_card_selected.xml"
+    },
+    {
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\layout_item_activity.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_activity.xml"
+    },
+    {
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\layout_item_feed_post.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_feed_post.xml"
+    },
+    {
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_run.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_run.xml"
+    },
+    {
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\layout_activity_create_route.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\activity_create_route.xml"
+    },
+    {
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_bg_chip_unselected.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\bg_chip_unselected.xml"
+    },
+    {
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_bg_indicator.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\bg_indicator.xml"
+    },
+    {
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_routes.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_routes.xml"
+    },
+    {
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_location.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_location.xml"
+    },
+    {
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_stop.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_stop.xml"
+    },
+    {
+        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-debug-67:\\drawable_ic_filter.xml.flat",
+        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\drawable\\ic_filter.xml"
     }
 ]

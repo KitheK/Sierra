@@ -8,33 +8,34 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
-import android.preference.PreferenceManager;
 import android.widget.TextView;
 import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
+
 import com.example.sierra.service.TrackingService;
+import com.example.sierra.util.LatLng;
 import com.example.sierra.util.LocationHelper;
-import com.example.sierra.viewmodel.RecordingViewModel;
+import com.example.sierra.util.MapboxHelper;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
-import org.osmdroid.config.Configuration;
-import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
-import org.osmdroid.util.GeoPoint;
-import org.osmdroid.views.MapView;
-import org.osmdroid.views.overlay.Polyline;
+import com.mapbox.maps.MapView;
+
 import java.util.List;
 
 public class RecordingActivity extends AppCompatActivity {
 
     private MapView mapView;
+    private MapboxHelper mapHelper;
     private boolean isRecording = false;
     private TextView tvDuration;
     private TextView tvDistance;
     private TextView tvPace;
     private FloatingActionButton fabStartStop;
-    private Polyline trackingLine;
     private TrackingService trackingService;
     private boolean serviceBound = false;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
+
+    private static final String TRACKING_LINE_ID = "tracking";
 
     private final ServiceConnection serviceConnection = new ServiceConnection() {
         @Override
@@ -49,12 +50,12 @@ public class RecordingActivity extends AppCompatActivity {
 
             trackingService.setListener(new TrackingService.TrackingListener() {
                 @Override
-                public void onLocationUpdate(GeoPoint point, List<GeoPoint> path) {
+                public void onLocationUpdate(LatLng point, List<LatLng> path) {
                     mainHandler.post(() -> {
-                        if (mapView != null) {
-                            trackingLine.setPoints(path);
-                            mapView.getController().animateTo(point);
-                            mapView.invalidate();
+                        if (mapHelper != null) {
+                            // No conversion needed now as both Service and MapHelper use LatLng
+                            mapHelper.updateLineData(TRACKING_LINE_ID, path);
+                            mapHelper.animateTo(point);
                         }
                     });
                 }
@@ -62,9 +63,11 @@ public class RecordingActivity extends AppCompatActivity {
                 @Override
                 public void onStatsUpdate(long elapsedMs, double distanceMeters, double paceMinPerKm) {
                     mainHandler.post(() -> {
-                        tvDuration.setText(LocationHelper.formatDuration(elapsedMs));
-                        tvDistance.setText(String.format("%.2f", distanceMeters / 1000.0));
-                        tvPace.setText(LocationHelper.formatPace(paceMinPerKm));
+                        if (tvDuration != null)
+                            tvDuration.setText(LocationHelper.formatDuration(elapsedMs));
+                        if (tvDistance != null)
+                            tvDistance.setText(String.format("%.2f km", distanceMeters / 1000.0));
+                        if (tvPace != null) tvPace.setText(LocationHelper.formatPace(paceMinPerKm));
                     });
                 }
             });
@@ -79,22 +82,13 @@ public class RecordingActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
-        Configuration.getInstance().load(getApplicationContext(),
-                PreferenceManager.getDefaultSharedPreferences(getApplicationContext()));
-
         setContentView(R.layout.activity_recording);
 
         mapView = findViewById(R.id.map_view);
-        mapView.setTileSource(TileSourceFactory.MAPNIK);
-        mapView.setMultiTouchControls(true);
-        mapView.getController().setZoom(16.0);
-        mapView.getController().setCenter(new GeoPoint(47.6062, -122.3321));
-
-        trackingLine = new Polyline();
-        trackingLine.getOutlinePaint().setColor(getResources().getColor(R.color.primary));
-        trackingLine.getOutlinePaint().setStrokeWidth(10f);
-        mapView.getOverlayManager().add(trackingLine);
+        mapHelper = new MapboxHelper(mapView);
+        mapHelper.initialize(47.6062, -122.3321, 16.0, () -> {
+            mapHelper.addLineSourceAndLayer(TRACKING_LINE_ID, "#2C5926", 10.0);
+        });
 
         tvDuration = findViewById(R.id.tv_duration);
         tvDistance = findViewById(R.id.tv_distance);
@@ -119,9 +113,9 @@ public class RecordingActivity extends AppCompatActivity {
             LocationHelper helper = new LocationHelper(this);
             helper.getLastKnownLocation(new LocationHelper.LocationListener() {
                 @Override
-                public void onLocationReceived(GeoPoint point) {
-                    if (mapView != null) {
-                        mapView.getController().animateTo(point);
+                public void onLocationReceived(LatLng point) {
+                    if (mapHelper != null) {
+                        mapHelper.animateTo(point);
                     }
                 }
 
@@ -157,18 +151,6 @@ public class RecordingActivity extends AppCompatActivity {
                 serviceBound = false;
             }
         }
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        mapView.onResume();
-    }
-
-    @Override
-    protected void onPause() {
-        super.onPause();
-        mapView.onPause();
     }
 
     @Override

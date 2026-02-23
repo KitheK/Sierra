@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.sierra.app-mergeDebugResources-55:/values-small-v4/values-small-v4.xml",
+            "outputFile": "com.example.sierra.app-mergeDebugResources-65:/values-small-v4/values-small-v4.xml",
             "map": [
                 {
                     "source": "C:\\Users\\USER\\.gradle\\caches\\transforms-4\\ec600b28e41fc42a260224c4b51da1cd\\transformed\\material-1.11.0\\res\\values-small-v4\\values-small-v4.xml",

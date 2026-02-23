@@ -14,7 +14,6 @@ import com.google.android.gms.location.LocationRequest;
 import com.google.android.gms.location.LocationResult;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.location.Priority;
-import org.osmdroid.util.GeoPoint;
 
 public class LocationHelper {
 
@@ -26,7 +25,7 @@ public class LocationHelper {
     private LocationListener listener;
 
     public interface LocationListener {
-        void onLocationReceived(GeoPoint point);
+        void onLocationReceived(LatLng point);
         void onLocationError(String error);
     }
 
@@ -60,7 +59,7 @@ public class LocationHelper {
                     .addOnSuccessListener(location -> {
                         if (location != null) {
                             listener.onLocationReceived(
-                                    new GeoPoint(location.getLatitude(), location.getLongitude()));
+                                    new LatLng(location.getLatitude(), location.getLongitude()));
                         } else {
                             listener.onLocationError("Location not available");
                         }
@@ -92,7 +91,7 @@ public class LocationHelper {
                 for (Location location : locationResult.getLocations()) {
                     if (LocationHelper.this.listener != null) {
                         LocationHelper.this.listener.onLocationReceived(
-                                new GeoPoint(location.getLatitude(), location.getLongitude()));
+                                new LatLng(location.getLatitude(), location.getLongitude()));
                     }
                 }
             }

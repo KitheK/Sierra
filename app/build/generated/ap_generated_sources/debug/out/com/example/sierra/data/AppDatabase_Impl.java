@@ -42,11 +42,11 @@ public final class AppDatabase_Impl extends AppDatabase {
     final SupportSQLiteOpenHelper.Callback _openCallback = new RoomOpenHelper(config, new RoomOpenHelper.Delegate(1) {
       @Override
       public void createAllTables(@NonNull final SupportSQLiteDatabase db) {
-        db.execSQL("CREATE TABLE IF NOT EXISTS `routes` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT, `description` TEXT, `difficulty` TEXT, `activityType` TEXT, `distanceMeters` REAL NOT NULL, `estimatedTimeMinutes` INTEGER NOT NULL, `elevationGainMeters` REAL NOT NULL, `polylineJson` TEXT, `startLat` REAL NOT NULL, `startLng` REAL NOT NULL, `locationName` TEXT, `rating` REAL NOT NULL, `ratingCount` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, `isDraft` INTEGER NOT NULL, `isPublished` INTEGER NOT NULL, `creatorName` TEXT)");
+        db.execSQL("CREATE TABLE IF NOT EXISTS `routes` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT, `description` TEXT, `difficulty` TEXT, `activityType` TEXT, `distanceMeters` REAL NOT NULL, `estimatedTimeMinutes` INTEGER NOT NULL, `elevationGainMeters` REAL NOT NULL, `polylineJson` TEXT, `waypointsJson` TEXT, `startLat` REAL NOT NULL, `startLng` REAL NOT NULL, `locationName` TEXT, `rating` REAL NOT NULL, `ratingCount` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, `isDraft` INTEGER NOT NULL, `isPublished` INTEGER NOT NULL, `creatorName` TEXT)");
         db.execSQL("CREATE TABLE IF NOT EXISTS `activities` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `routeId` INTEGER NOT NULL, `activityType` TEXT, `name` TEXT, `durationMillis` INTEGER NOT NULL, `distanceMeters` REAL NOT NULL, `averagePaceMinPerKm` REAL NOT NULL, `elevationGainMeters` REAL NOT NULL, `maxSpeedMps` REAL NOT NULL, `averageSpeedMps` REAL NOT NULL, `pathJson` TEXT, `startTime` INTEGER NOT NULL, `endTime` INTEGER NOT NULL, `startLat` REAL NOT NULL, `startLng` REAL NOT NULL, `locationName` TEXT)");
         db.execSQL("CREATE TABLE IF NOT EXISTS `user_profile` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT, `bio` TEXT, `location` TEXT, `avatarPath` TEXT, `totalRoutes` INTEGER NOT NULL, `totalDistanceKm` REAL NOT NULL, `totalElevationKm` REAL NOT NULL, `memberSince` INTEGER NOT NULL, `interests` TEXT)");
         db.execSQL("CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)");
-        db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '6ddb1c60d00c3372605eee54b4e027b3')");
+        db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'd960f95ff4ebf314a0ef913cf7799ae9')");
       }
 
       @Override
@@ -97,7 +97,7 @@ public final class AppDatabase_Impl extends AppDatabase {
       @NonNull
       public RoomOpenHelper.ValidationResult onValidateSchema(
           @NonNull final SupportSQLiteDatabase db) {
-        final HashMap<String, TableInfo.Column> _columnsRoutes = new HashMap<String, TableInfo.Column>(19);
+        final HashMap<String, TableInfo.Column> _columnsRoutes = new HashMap<String, TableInfo.Column>(20);
         _columnsRoutes.put("id", new TableInfo.Column("id", "INTEGER", true, 1, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsRoutes.put("name", new TableInfo.Column("name", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsRoutes.put("description", new TableInfo.Column("description", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
@@ -107,6 +107,7 @@ public final class AppDatabase_Impl extends AppDatabase {
         _columnsRoutes.put("estimatedTimeMinutes", new TableInfo.Column("estimatedTimeMinutes", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsRoutes.put("elevationGainMeters", new TableInfo.Column("elevationGainMeters", "REAL", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsRoutes.put("polylineJson", new TableInfo.Column("polylineJson", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsRoutes.put("waypointsJson", new TableInfo.Column("waypointsJson", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsRoutes.put("startLat", new TableInfo.Column("startLat", "REAL", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsRoutes.put("startLng", new TableInfo.Column("startLng", "REAL", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsRoutes.put("locationName", new TableInfo.Column("locationName", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
@@ -174,7 +175,7 @@ public final class AppDatabase_Impl extends AppDatabase {
         }
         return new RoomOpenHelper.ValidationResult(true, null);
       }
-    }, "6ddb1c60d00c3372605eee54b4e027b3", "9453e6bd26347f440ed1fddaa0bcf23e");
+    }, "d960f95ff4ebf314a0ef913cf7799ae9", "d4845864459968ddc326d1f612f012ab");
     final SupportSQLiteOpenHelper.Configuration _sqliteConfig = SupportSQLiteOpenHelper.Configuration.builder(config.context).name(config.name).callback(_openCallback).build();
     final SupportSQLiteOpenHelper _helper = config.sqliteOpenHelperFactory.create(_sqliteConfig);
     return _helper;

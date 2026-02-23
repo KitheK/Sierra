@@ -17,6 +17,7 @@ public class RouteEntity {
     public int estimatedTimeMinutes;
     public double elevationGainMeters;
     public String polylineJson;
+    public String waypointsJson;
     public double startLat;
     public double startLng;
     public String locationName;

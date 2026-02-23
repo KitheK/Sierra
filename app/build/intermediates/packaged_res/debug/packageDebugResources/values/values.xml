@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:ns1="http://schemas.android.com/tools">
     <color name="background_dark">#161D15</color>
     <color name="background_light">#F6F7F6</color>
     <color name="black">#000000</color>
+    <color name="error_red">#DC2626</color>
     <color name="primary">#2C5926</color>
     <color name="primary_light">#EAF0E9</color>
     <color name="slate_400">#94a3b8</color>
@@ -16,6 +17,7 @@
     <string name="google_app_id" translatable="false">1:621436525641:android:1fe6f8468473118baa3398</string>
     <string name="google_crash_reporting_api_key" translatable="false">AIzaSyACmUHWjiq9U3684ErVeWOGHdypDTXVKjo</string>
     <string name="google_storage_bucket" translatable="false">sierra-92b2b.firebasestorage.app</string>
+    <string name="mapbox_access_token" ns1:ignore="UnusedResources" translatable="false">pk.eyJ1Ijoia2l0aGUiLCJhIjoiY2t0YTdkY2dtMWpmeDJwanBkMm10MTRjbiJ9.hmDNfe2ggfmVNtSp-b7Emw</string>
     <string name="project_id" translatable="false">sierra-92b2b</string>
     <style name="CircleImage" parent="">
         <item name="cornerSize">50%</item>

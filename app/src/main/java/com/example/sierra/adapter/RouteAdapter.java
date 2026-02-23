@@ -4,10 +4,12 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
+
 import com.example.sierra.R;
 import com.example.sierra.data.entity.RouteEntity;
 
@@ -37,7 +39,8 @@ public class RouteAdapter extends ListAdapter<RouteEntity, RouteAdapter.ViewHold
                 @Override
                 public boolean areContentsTheSame(@NonNull RouteEntity oldItem, @NonNull RouteEntity newItem) {
                     return oldItem.name.equals(newItem.name) &&
-                            oldItem.distanceMeters == newItem.distanceMeters;
+                            oldItem.distanceMeters == newItem.distanceMeters &&
+                            oldItem.isPublished == newItem.isPublished;
                 }
             };
 
@@ -61,6 +64,7 @@ public class RouteAdapter extends ListAdapter<RouteEntity, RouteAdapter.ViewHold
         private final TextView tvDistance;
         private final TextView tvDifficulty;
         private final TextView tvEstTime;
+        private final TextView tvStatus;
 
         ViewHolder(View itemView) {
             super(itemView);
@@ -69,6 +73,7 @@ public class RouteAdapter extends ListAdapter<RouteEntity, RouteAdapter.ViewHold
             tvDistance = itemView.findViewById(R.id.tv_distance);
             tvDifficulty = itemView.findViewById(R.id.tv_difficulty);
             tvEstTime = itemView.findViewById(R.id.tv_est_time);
+            tvStatus = itemView.findViewById(R.id.tv_status);
 
             itemView.setOnClickListener(v -> {
                 int pos = getAdapterPosition();
@@ -82,7 +87,7 @@ public class RouteAdapter extends ListAdapter<RouteEntity, RouteAdapter.ViewHold
             tvName.setText(route.name != null ? route.name : "Untitled");
             tvDescription.setText(route.description != null && !route.description.isEmpty()
                     ? route.description : route.locationName != null ? route.locationName : "No description");
-            tvDistance.setText(String.format("%.1f km", route.distanceMeters / 1000.0));
+            tvDistance.setText(String.format("%.1f mi", route.distanceMeters / 1609.34));
             tvDifficulty.setText(route.difficulty != null ? route.difficulty : "Moderate");
 
             int hours = route.estimatedTimeMinutes / 60;
@@ -90,7 +95,19 @@ public class RouteAdapter extends ListAdapter<RouteEntity, RouteAdapter.ViewHold
             if (hours > 0) {
                 tvEstTime.setText(String.format("%dh %dm", hours, mins));
             } else {
-                tvEstTime.setText(String.format("%d min", mins));
+                tvEstTime.setText(String.format("%dm", mins));
+            }
+
+            if (tvStatus != null) {
+                if (route.isPublished) {
+                    tvStatus.setText("Published");
+                    tvStatus.setBackgroundResource(R.drawable.bg_difficulty_badge);
+                    tvStatus.setTextColor(itemView.getContext().getResources().getColor(R.color.primary));
+                } else {
+                    tvStatus.setText("Draft");
+                    tvStatus.setBackgroundResource(R.drawable.bg_status_badge);
+                    tvStatus.setTextColor(itemView.getContext().getResources().getColor(R.color.slate_500));
+                }
             }
         }
     }

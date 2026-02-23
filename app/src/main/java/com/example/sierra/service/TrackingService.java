@@ -16,13 +16,13 @@ import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
 import com.example.sierra.MainActivity;
 import com.example.sierra.R;
+import com.example.sierra.util.LatLng;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationCallback;
 import com.google.android.gms.location.LocationRequest;
 import com.google.android.gms.location.LocationResult;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.location.Priority;
-import org.osmdroid.util.GeoPoint;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Timer;
@@ -36,7 +36,7 @@ public class TrackingService extends Service {
     private final IBinder binder = new TrackingBinder();
     private FusedLocationProviderClient fusedLocationClient;
     private LocationCallback locationCallback;
-    private final List<GeoPoint> pathPoints = new ArrayList<>();
+    private final List<LatLng> pathPoints = new ArrayList<>();
 
     private boolean isTracking = false;
     private long startTimeMillis = 0;
@@ -48,7 +48,7 @@ public class TrackingService extends Service {
     private TrackingListener listener;
 
     public interface TrackingListener {
-        void onLocationUpdate(GeoPoint point, List<GeoPoint> path);
+        void onLocationUpdate(LatLng point, List<LatLng> path);
         void onStatsUpdate(long elapsedMs, double distanceMeters, double paceMinPerKm);
     }
 
@@ -113,7 +113,7 @@ public class TrackingService extends Service {
         return isTracking;
     }
 
-    public List<GeoPoint> getPathPoints() {
+    public List<LatLng> getPathPoints() {
         return new ArrayList<>(pathPoints);
     }
 
@@ -126,7 +126,7 @@ public class TrackingService extends Service {
     }
 
     private void processLocation(Location location) {
-        GeoPoint point = new GeoPoint(location.getLatitude(), location.getLongitude());
+        LatLng point = new LatLng(location.getLatitude(), location.getLongitude());
         pathPoints.add(point);
 
         if (lastLocation != null) {

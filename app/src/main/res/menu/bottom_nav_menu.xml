@@ -2,20 +2,20 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/navigation_home"
-        android:icon="@drawable/ic_home"
-        android:title="Home" />
+        android:icon="@drawable/ic_explore"
+        android:title="Discover" />
     <item
         android:id="@+id/navigation_routes"
-        android:icon="@drawable/ic_explore"
-        android:title="Routes" />
+        android:icon="@drawable/ic_routes"
+        android:title="My Routes" />
     <item
         android:id="@+id/navigation_record"
-        android:icon="@drawable/ic_add_circle"
+        android:icon="@drawable/ic_record"
         android:title="Record" />
     <item
         android:id="@+id/navigation_community"
-        android:icon="@drawable/ic_people"
-        android:title="Community" />
+        android:icon="@drawable/ic_trending_up"
+        android:title="Activity" />
     <item
         android:id="@+id/navigation_profile"
         android:icon="@drawable/ic_person"

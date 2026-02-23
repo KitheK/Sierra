@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.sierra.app-mergeDebugResources-55:/values-en-rIN/values-en-rIN.xml",
+            "outputFile": "com.example.sierra.app-mergeDebugResources-65:/values-en-rIN/values-en-rIN.xml",
             "map": [
                 {
                     "source": "C:\\Users\\USER\\.gradle\\caches\\transforms-4\\e5571415969881e3500a175c3065b6f2\\transformed\\core-1.9.0\\res\\values-en-rIN\\values-en-rIN.xml",

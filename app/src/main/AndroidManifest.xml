@@ -36,7 +36,8 @@
         <activity android:name=".LoginActivity"
             android:exported="false"/>
         <activity android:name=".InterestsActivity"
-            android:exported="false"/>
+            android:exported="false"
+            android:screenOrientation="portrait" />
         <activity android:name=".LocationPermissionActivity"
             android:exported="false"/>
         <activity android:name=".CreateRouteActivity"
