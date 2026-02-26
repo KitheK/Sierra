@@ -3249,6 +3249,10 @@ drawable abc_textfield_search_material
 drawable abc_vector_test
 drawable avd_hide_password
 drawable avd_show_password
+drawable bg_achievement_circle
+drawable bg_achievement_locked
+drawable bg_bar
+drawable bg_bar_empty
 drawable bg_bottom_sheet
 drawable bg_card_selected
 drawable bg_card_unselected
@@ -3256,12 +3260,15 @@ drawable bg_chip_selected
 drawable bg_chip_unselected
 drawable bg_circle
 drawable bg_difficulty_badge
+drawable bg_edit_profile_btn
 drawable bg_icon_rounded
 drawable bg_indicator
 drawable bg_input
 drawable bg_map_placeholder
 drawable bg_rating_badge
 drawable bg_status_badge
+drawable bg_verified_badge
+drawable bg_weekly_card
 drawable btn_checkbox_checked_mtrl
 drawable btn_checkbox_checked_to_unchecked_mtrl_animation
 drawable btn_checkbox_unchecked_mtrl
@@ -3320,6 +3327,7 @@ drawable ic_home
 drawable ic_keyboard_black_24dp
 drawable ic_launcher_base
 drawable ic_location
+drawable ic_lock
 drawable ic_m3_chip_check
 drawable ic_m3_chip_checked_circle
 drawable ic_m3_chip_close
@@ -3339,6 +3347,8 @@ drawable ic_routes
 drawable ic_run
 drawable ic_search
 drawable ic_search_black_24
+drawable ic_settings
+drawable ic_share
 drawable ic_star
 drawable ic_stop
 drawable ic_timer
@@ -3488,6 +3498,9 @@ id accessibility_custom_action_6
 id accessibility_custom_action_7
 id accessibility_custom_action_8
 id accessibility_custom_action_9
+id achievement_bg
+id achievements_container
+id achievements_section
 id actionDown
 id actionDownUp
 id actionUp
@@ -3531,6 +3544,7 @@ id auto
 id autoComplete
 id autoCompleteToEnd
 id autoCompleteToStart
+id bar_chart_container
 id barrier
 id baseline
 id beginOnFirstDraw
@@ -3567,6 +3581,7 @@ id btn_save_draft
 id btn_search
 id btn_see_all_featured
 id btn_settings
+id btn_share
 id btn_skip
 id btn_start
 id btn_start_recording
@@ -3622,6 +3637,7 @@ id customPanel
 id cut
 id dark
 id date_picker_actions
+id day_labels_container
 id decelerate
 id decelerateAndComplete
 id decor_content_parent
@@ -3744,6 +3760,7 @@ id inward
 id is_pooling_container_tag
 id italic
 id item_touch_helper_previous_elevation
+id iv_achievement_icon
 id iv_activity_icon
 id iv_avatar
 id iv_group
@@ -3925,6 +3942,7 @@ id rv_featured
 id rv_feed
 id rv_groups
 id rv_interests
+id rv_profile_tabs
 id rv_routes
 id rv_tabs
 id save_non_transition_alpha
@@ -4047,6 +4065,7 @@ id transition_scene_layoutid_cache
 id transition_transform
 id trending_container
 id triangle
+id tv_achievement_name
 id tv_activity_details
 id tv_activity_name
 id tv_activity_type
@@ -4058,6 +4077,7 @@ id tv_distance
 id tv_drafts_count
 id tv_duration
 id tv_elevation
+id tv_empty_message
 id tv_est_time
 id tv_event_day
 id tv_event_location
@@ -4095,6 +4115,7 @@ id tv_total_elevation
 id tv_total_routes
 id tv_user_location
 id tv_user_name
+id tv_view_all_achievements
 id unchecked
 id uniform
 id unique
@@ -4112,6 +4133,7 @@ id view_tree_saved_state_registry_owner
 id view_tree_view_model_store_owner
 id visible
 id visible_removing_fragment_view_tag
+id weekly_activity_section
 id west
 id wide
 id width_and_height
@@ -4275,6 +4297,7 @@ layout fragment_record
 layout fragment_routes
 layout fragment_settings
 layout image_frame
+layout item_achievement
 layout item_activity
 layout item_event
 layout item_featured_route
@@ -4397,6 +4420,7 @@ string abc_searchview_description_voice
 string abc_shareactionprovider_share_with
 string abc_shareactionprovider_share_with_application
 string abc_toolbar_collapse_description
+string achievements_caps
 string androidx_startup
 string app_name
 string appbar_scrolling_view_behavior
@@ -4430,6 +4454,9 @@ string common_signin_button_text
 string common_signin_button_text_long
 string copy
 string dest_title
+string distance_caps
+string edit_profile
+string elevation_caps
 string error_a11y_label
 string error_icon_content_description
 string expand_button_title
@@ -4444,6 +4471,7 @@ string google_storage_bucket
 string hide_bottom_view_on_scroll_behavior
 string icon_content_description
 string item_view_role_description
+string km
 string m3_exceed_max_badge_text_suffix
 string m3_ref_typeface_brand_medium
 string m3_ref_typeface_brand_regular
@@ -4504,6 +4532,7 @@ string material_timepicker_minute
 string material_timepicker_pm
 string material_timepicker_select_time
 string material_timepicker_text_input_mode_description
+string member_since_2025
 string mtrl_badge_numberless_content_description
 string mtrl_checkbox_button_icon_path_checked
 string mtrl_checkbox_button_icon_path_group_name
@@ -4568,6 +4597,7 @@ string mtrl_timepicker_cancel
 string mtrl_timepicker_confirm
 string nav_app_bar_navigate_up_description
 string nav_app_bar_open_drawer_description
+string no_activities_yet
 string not_set
 string password_toggle_content_description
 string path_password_eye
@@ -4576,16 +4606,25 @@ string path_password_eye_mask_visible
 string path_password_strike_through
 string preference_copied
 string project_id
+string routes_caps
 string search_menu_title
 string searchbar_scrolling_view_behavior
 string searchview_clear_text_content_description
 string searchview_navigation_content_description
+string settings
+string share
 string side_sheet_accessibility_pane_title
 string side_sheet_behavior
+string sierra
+string sierra_user
 string status_bar_notification_info_overflow
 string summary_collapsed_preference_list
+string unknown_location
 string v7_preference_off
 string v7_preference_on
+string view_all
+string weekly_activity_caps
+string zero
 style AlertDialog_AppCompat
 style AlertDialog_AppCompat_Light
 style Animation_AppCompat_Dialog

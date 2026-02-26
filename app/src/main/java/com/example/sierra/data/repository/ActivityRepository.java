@@ -63,7 +63,36 @@ public class ActivityRepository {
         executor.execute(() -> activityDao.delete(activity));
     }
 
+    public LiveData<Double> getWeeklyDistance(long weekStart) {
+        return activityDao.getWeeklyDistance(weekStart);
+    }
+
+    public void getDayDistance(long dayStart, long dayEnd, DayDistanceCallback callback) {
+        executor.execute(() -> {
+            double d = activityDao.getDayDistanceSync(dayStart, dayEnd);
+            callback.onResult(d);
+        });
+    }
+
+    public void getStatsSnapshot(StatsSnapshotCallback callback) {
+        executor.execute(() -> {
+            int count = activityDao.getActivityCountSync();
+            double totalDist = activityDao.getTotalDistanceSync();
+            double totalElev = activityDao.getTotalElevationSync();
+            double maxSingle = activityDao.getMaxSingleDistanceSync();
+            callback.onResult(count, totalDist, totalElev, maxSingle);
+        });
+    }
+
     public interface InsertCallback {
         void onInserted(long id);
+    }
+
+    public interface DayDistanceCallback {
+        void onResult(double distanceMeters);
+    }
+
+    public interface StatsSnapshotCallback {
+        void onResult(int activityCount, double totalDistMeters, double totalElevMeters, double maxSingleDistMeters);
     }
 }

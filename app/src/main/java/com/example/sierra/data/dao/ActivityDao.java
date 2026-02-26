@@ -44,4 +44,19 @@ public interface ActivityDao {
 
     @Query("SELECT SUM(distanceMeters) FROM activities WHERE startTime >= :weekStart")
     LiveData<Double> getWeeklyDistance(long weekStart);
+
+    @Query("SELECT SUM(distanceMeters) FROM activities WHERE startTime >= :dayStart AND startTime < :dayEnd")
+    double getDayDistanceSync(long dayStart, long dayEnd);
+
+    @Query("SELECT MAX(distanceMeters) FROM activities")
+    double getMaxSingleDistanceSync();
+
+    @Query("SELECT SUM(distanceMeters) FROM activities")
+    double getTotalDistanceSync();
+
+    @Query("SELECT SUM(elevationGainMeters) FROM activities")
+    double getTotalElevationSync();
+
+    @Query("SELECT COUNT(*) FROM activities")
+    int getActivityCountSync();
 }

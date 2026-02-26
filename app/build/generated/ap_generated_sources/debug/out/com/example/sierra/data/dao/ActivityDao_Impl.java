@@ -637,6 +637,110 @@ public final class ActivityDao_Impl implements ActivityDao {
     });
   }
 
+  @Override
+  public double getDayDistanceSync(final long dayStart, final long dayEnd) {
+    final String _sql = "SELECT SUM(distanceMeters) FROM activities WHERE startTime >= ? AND startTime < ?";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 2);
+    int _argIndex = 1;
+    _statement.bindLong(_argIndex, dayStart);
+    _argIndex = 2;
+    _statement.bindLong(_argIndex, dayEnd);
+    __db.assertNotSuspendingTransaction();
+    final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+    try {
+      final double _result;
+      if (_cursor.moveToFirst()) {
+        _result = _cursor.getDouble(0);
+      } else {
+        _result = 0.0;
+      }
+      return _result;
+    } finally {
+      _cursor.close();
+      _statement.release();
+    }
+  }
+
+  @Override
+  public double getMaxSingleDistanceSync() {
+    final String _sql = "SELECT MAX(distanceMeters) FROM activities";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
+    __db.assertNotSuspendingTransaction();
+    final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+    try {
+      final double _result;
+      if (_cursor.moveToFirst()) {
+        _result = _cursor.getDouble(0);
+      } else {
+        _result = 0.0;
+      }
+      return _result;
+    } finally {
+      _cursor.close();
+      _statement.release();
+    }
+  }
+
+  @Override
+  public double getTotalDistanceSync() {
+    final String _sql = "SELECT SUM(distanceMeters) FROM activities";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
+    __db.assertNotSuspendingTransaction();
+    final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+    try {
+      final double _result;
+      if (_cursor.moveToFirst()) {
+        _result = _cursor.getDouble(0);
+      } else {
+        _result = 0.0;
+      }
+      return _result;
+    } finally {
+      _cursor.close();
+      _statement.release();
+    }
+  }
+
+  @Override
+  public double getTotalElevationSync() {
+    final String _sql = "SELECT SUM(elevationGainMeters) FROM activities";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
+    __db.assertNotSuspendingTransaction();
+    final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+    try {
+      final double _result;
+      if (_cursor.moveToFirst()) {
+        _result = _cursor.getDouble(0);
+      } else {
+        _result = 0.0;
+      }
+      return _result;
+    } finally {
+      _cursor.close();
+      _statement.release();
+    }
+  }
+
+  @Override
+  public int getActivityCountSync() {
+    final String _sql = "SELECT COUNT(*) FROM activities";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
+    __db.assertNotSuspendingTransaction();
+    final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+    try {
+      final int _result;
+      if (_cursor.moveToFirst()) {
+        _result = _cursor.getInt(0);
+      } else {
+        _result = 0;
+      }
+      return _result;
+    } finally {
+      _cursor.close();
+      _statement.release();
+    }
+  }
+
   @NonNull
   public static List<Class<?>> getRequiredConverters() {
     return Collections.emptyList();
