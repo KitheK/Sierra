@@ -1,5 +1,6 @@
 package com.example.sierra.data.entity;
 
+import androidx.annotation.Nullable;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
@@ -28,6 +29,15 @@ public class RouteEntity {
     public boolean isDraft;
     public boolean isPublished;
     public String creatorName;
+    public String creatorUserId;
+    /** When set, this row was saved from Discovery (Tilequery/curated) with this source id. */
+    @Nullable
+    public String discoverySourceId;
+    /** User tapped ♥ on Discovery; shown under Profile → My Routes. */
+    public boolean userSaved;
+    /** JSON array of tag strings for route details / filters (see {@link com.example.sierra.data.converter.Converters#fromStringList}). */
+    @Nullable
+    public String tagsJson;
 
     public RouteEntity() {
         this.createdAt = System.currentTimeMillis();
@@ -36,5 +46,6 @@ public class RouteEntity {
         this.ratingCount = 0;
         this.isDraft = true;
         this.isPublished = false;
+        this.userSaved = false;
     }
 }

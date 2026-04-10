@@ -29,7 +29,7 @@
                 android:layout_height="40dp"
                 android:layout_alignParentStart="true"
                 android:background="@drawable/bg_icon_rounded"
-                android:backgroundTint="@color/white"
+                android:backgroundTint="@color/surface_icon_circle"
                 android:elevation="4dp">
 
                 <ImageButton
@@ -37,8 +37,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="Settings"
-                    android:src="@drawable/ic_filter"
+                    android:contentDescription="Profile"
+                    android:src="@drawable/ic_profile"
                     app:tint="@color/text_light" />
             </FrameLayout>
 
@@ -48,7 +48,7 @@
                 android:layout_height="wrap_content"
                 android:layout_centerHorizontal="true"
                 android:background="@drawable/bg_indicator"
-                android:backgroundTint="@color/white"
+                android:backgroundTint="@color/surface_icon_circle"
                 android:elevation="4dp"
                 android:gravity="center_vertical"
                 android:paddingHorizontal="14dp"
@@ -77,7 +77,7 @@
                 android:layout_height="40dp"
                 android:layout_alignParentEnd="true"
                 android:background="@drawable/bg_icon_rounded"
-                android:backgroundTint="@color/white"
+                android:backgroundTint="@color/surface_icon_circle"
                 android:elevation="4dp">
 
                 <ImageButton
@@ -137,7 +137,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
-                app:cardBackgroundColor="@color/white"
+                app:cardBackgroundColor="@color/surface_card"
                 app:cardCornerRadius="14dp"
                 app:cardElevation="1dp"
                 app:strokeWidth="0dp">
@@ -179,7 +179,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
                 android:layout_weight="1"
-                app:cardBackgroundColor="@color/white"
+                app:cardBackgroundColor="@color/surface_card"
                 app:cardCornerRadius="14dp"
                 app:cardElevation="1dp"
                 app:strokeWidth="0dp">

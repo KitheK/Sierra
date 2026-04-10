@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Screen & text -->
+    <color name="background_light">#121812</color>
+    <color name="text_light">#EEF4EC</color>
+    <color name="hint_text">#9CA89A</color>
+    <color name="outline_default">#5C6E5A</color>
+    <color name="outline_focused">#9BC495</color>
+
+    <!-- Surfaces -->
+    <color name="surface_card">#1C261F</color>
+    <color name="surface_elevated">#232E27</color>
+    <color name="surface_icon_circle">#2A332C</color>
+    <color name="primary_light">#243226</color>
+    <color name="primary_light_strong">#2F3D32</color>
+    <color name="route_card_stroke">#2A3A28</color>
+
+    <color name="slate_500">#94a3b8</color>
+    <color name="slate_400">#cbd5e1</color>
+    <color name="slate_200">#334033</color>
+
+    <color name="app_bar_scrim">#CC121812</color>
+    <color name="banner_scrim">#332C5926</color>
+    <color name="avatar_placeholder_bg">#2A332C</color>
+    <color name="route_preview_bg">#252F28</color>
+    <color name="map_stat_scrim">#CC1C261F</color>
+    <color name="map_stat_label">#99B8C4B0</color>
+
+    <!-- input_box_stroke, input_hint_text, btn_not_now_text: ColorStateLists in res/color/ (see outline_* + hint_text night values). -->
+</resources>

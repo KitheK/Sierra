@@ -1,14 +1,18 @@
 package com.example.sierra;
 
 import android.os.Bundle;
+import android.content.res.ColorStateList;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.core.content.ContextCompat;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import com.example.sierra.auth.AuthManager;
 import com.example.sierra.data.converter.Converters;
+import com.example.sierra.util.RouteTagHelper;
 import com.example.sierra.data.entity.ActivityEntity;
 import com.example.sierra.data.entity.RouteEntity;
 import com.example.sierra.data.repository.ActivityRepository;
@@ -20,7 +24,9 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.button.MaterialButton;
 import com.mapbox.maps.MapView;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 public class CreateRouteActivity extends AppCompatActivity {
 
@@ -37,6 +43,7 @@ public class CreateRouteActivity extends AppCompatActivity {
     private RouteRepository routeRepository;
     private ActivityRepository activityRepository;
     private String selectedDifficulty = "Moderate";
+    private final Set<String> selectedNatureTags = new LinkedHashSet<>();
     private EditText etRouteName;
     private EditText etDescription;
     private boolean isFromRecording = false;
@@ -48,6 +55,9 @@ public class CreateRouteActivity extends AppCompatActivity {
 
     private static final String ROUTE_LINE_ID = "route";
     private static final String PIN_MARKERS_ID = "pins";
+    private MaterialButton btnEasy;
+    private MaterialButton btnModerate;
+    private MaterialButton btnHard;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -150,16 +160,69 @@ public class CreateRouteActivity extends AppCompatActivity {
             etRouteName.setText(defaultName);
         }
 
-        MaterialButton btnEasy = bottomSheet.findViewById(R.id.btn_easy);
-        MaterialButton btnModerate = bottomSheet.findViewById(R.id.btn_moderate);
-        MaterialButton btnHard = bottomSheet.findViewById(R.id.btn_hard);
+        btnEasy = bottomSheet.findViewById(R.id.btn_easy);
+        btnModerate = bottomSheet.findViewById(R.id.btn_moderate);
+        btnHard = bottomSheet.findViewById(R.id.btn_hard);
+        MaterialButton btnTagForest = bottomSheet.findViewById(R.id.btn_tag_forest);
+        MaterialButton btnTagLake = bottomSheet.findViewById(R.id.btn_tag_lake);
+        MaterialButton btnTagMountain = bottomSheet.findViewById(R.id.btn_tag_mountain);
+        MaterialButton btnTagPark = bottomSheet.findViewById(R.id.btn_tag_park);
 
-        btnEasy.setOnClickListener(v -> selectedDifficulty = "Easy");
-        btnModerate.setOnClickListener(v -> selectedDifficulty = "Moderate");
-        btnHard.setOnClickListener(v -> selectedDifficulty = "Hard");
+        btnEasy.setOnClickListener(v -> selectDifficulty("Easy"));
+        btnModerate.setOnClickListener(v -> selectDifficulty("Moderate"));
+        btnHard.setOnClickListener(v -> selectDifficulty("Hard"));
+
+        setupNatureTag(btnTagForest, "Forest");
+        setupNatureTag(btnTagLake, "Lake");
+        setupNatureTag(btnTagMountain, "Mountain");
+        setupNatureTag(btnTagPark, "Park");
+
+        selectDifficulty(selectedDifficulty);
 
         bottomSheet.findViewById(R.id.btn_save_draft).setOnClickListener(v -> saveRoute(true));
         bottomSheet.findViewById(R.id.btn_publish).setOnClickListener(v -> saveRoute(false));
+    }
+
+    private void setupNatureTag(MaterialButton button, String tag) {
+        if (button == null) return;
+        button.setOnClickListener(v -> {
+            if (selectedNatureTags.contains(tag)) {
+                selectedNatureTags.remove(tag);
+                styleTagButton(button, false);
+            } else {
+                selectedNatureTags.add(tag);
+                styleTagButton(button, true);
+            }
+        });
+        styleTagButton(button, false);
+    }
+
+    private void selectDifficulty(String difficulty) {
+        selectedDifficulty = difficulty;
+        styleDifficultyButton(btnEasy, "Easy".equalsIgnoreCase(difficulty));
+        styleDifficultyButton(btnModerate, "Moderate".equalsIgnoreCase(difficulty));
+        styleDifficultyButton(btnHard, "Hard".equalsIgnoreCase(difficulty));
+    }
+
+    private void styleDifficultyButton(MaterialButton button, boolean selected) {
+        if (button == null) return;
+        int bg = ContextCompat.getColor(this, selected ? R.color.primary : R.color.white);
+        int fg = ContextCompat.getColor(this, selected ? R.color.white : R.color.primary);
+        button.setBackgroundTintList(ColorStateList.valueOf(bg));
+        button.setTextColor(fg);
+        button.setIconTint(ColorStateList.valueOf(fg));
+        button.setStrokeColor(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.primary_light_strong)));
+        button.setStrokeWidth(selected ? 0 : 1);
+    }
+
+    private void styleTagButton(MaterialButton button, boolean selected) {
+        int bg = ContextCompat.getColor(this, selected ? R.color.primary_light : R.color.white);
+        int fg = ContextCompat.getColor(this, R.color.primary);
+        button.setBackgroundTintList(ColorStateList.valueOf(bg));
+        button.setTextColor(fg);
+        button.setIconTint(ColorStateList.valueOf(fg));
+        button.setStrokeColor(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.primary_light_strong)));
+        button.setStrokeWidth(1);
     }
 
     private void setupLocationCenter() {
@@ -254,6 +317,9 @@ public class CreateRouteActivity extends AppCompatActivity {
         route.polylineJson = Converters.fromLatLngList(routePath);
         route.isDraft = isDraft;
         route.isPublished = !isDraft;
+        AuthManager authManager = AuthManager.getInstance(this);
+        route.creatorName = authManager.getCurrentUserName();
+        route.creatorUserId = authManager.getCurrentUserId();
 
         if (isFromRecording) {
             route.distanceMeters = distanceM;
@@ -271,6 +337,18 @@ public class CreateRouteActivity extends AppCompatActivity {
         if (!pinWaypoints.isEmpty()) {
             route.waypointsJson = Converters.fromLatLngList(pinWaypoints);
         }
+
+        List<String> derivedTags = RouteTagHelper.deriveTagsFromText(
+                route.name, route.description, route.difficulty, route.activityType);
+        if (!selectedNatureTags.isEmpty()) {
+            derivedTags = new ArrayList<>(derivedTags);
+            for (String tag : selectedNatureTags) {
+                if (!derivedTags.contains(tag)) {
+                    derivedTags.add(tag);
+                }
+            }
+        }
+        route.tagsJson = Converters.fromStringList(derivedTags);
 
         routeRepository.insert(route, routeId -> {
             if (isFromRecording && activityId > 0) {

@@ -2,13 +2,34 @@
 <resources>
     <color name="primary">#2C5926</color>
     <color name="primary_light">#EAF0E9</color>
+    <color name="primary_light_strong">#DCE8DA</color>
     <color name="background_light">#F6F7F6</color>
     <color name="background_dark">#161D15</color>
     <color name="text_light">#121811</color>
     <color name="text_dark">#F9FBF9</color>
+    <color name="outline_default">#8FA38C</color>
+    <color name="outline_focused">#2C5926</color>
+    <color name="hint_text">#5B6B59</color>
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
     <color name="slate_500">#64748b</color>
     <color name="slate_400">#94a3b8</color>
+    <color name="slate_200">#e2e8f0</color>
+    <color name="sierra_label_muted">#B32C5926</color>
+    <color name="difficulty_easy">#16a34a</color>
+    <color name="route_card_stroke">#f1f5f9</color>
     <color name="error_red">#DC2626</color>
+
+    <!-- Semantic surfaces (light); night overrides in values-night -->
+    <color name="surface_card">#FFFFFF</color>
+    <color name="surface_elevated">#FFFFFF</color>
+    <color name="surface_icon_circle">#FFFFFF</color>
+    <color name="app_bar_scrim">#CCFFFFFF</color>
+    <color name="banner_scrim">#0D2C5926</color>
+    <color name="avatar_placeholder_bg">#E2E8F0</color>
+    <color name="route_preview_bg">#E2E8F0</color>
+    <color name="map_stat_scrim">#E6FFFFFF</color>
+    <color name="map_stat_label">#992C5926</color>
+
+    <!-- TextInput stroke / hint / Not now button: use res/color/*.xml ColorStateLists (same resource names). -->
 </resources>

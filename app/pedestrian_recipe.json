@@ -1,0 +1,15 @@
+{
+    "version": 1,
+    "layers": {
+      "pedestrian_network": {
+        "source": "mapbox://tileset-source/kithe/pedestrian_network_source",
+        "minzoom": 0,
+        "maxzoom": 14,
+        "features": {
+          "attributes": {
+            "*": true
+          }
+        }
+      }
+    }
+  }

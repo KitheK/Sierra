@@ -23,6 +23,10 @@ public class UserRepository {
         return userProfileDao.getProfile();
     }
 
+    public UserProfileEntity getProfileSync() {
+        return userProfileDao.getProfileSync();
+    }
+
     public void createOrUpdateProfile(UserProfileEntity profile) {
         executor.execute(() -> userProfileDao.insert(profile));
     }
@@ -53,6 +57,25 @@ public class UserRepository {
                 profile.bio = "Adventure seeker";
                 userProfileDao.insert(profile);
             }
+        });
+    }
+
+    public void syncIdentity(String displayName) {
+        if (displayName == null || displayName.trim().isEmpty()) {
+            return;
+        }
+        executor.execute(() -> {
+            UserProfileEntity existing = userProfileDao.getProfileSync();
+            if (existing == null) {
+                UserProfileEntity profile = new UserProfileEntity();
+                profile.name = displayName;
+                profile.location = "Unknown Location";
+                profile.bio = "Adventure seeker";
+                userProfileDao.insert(profile);
+                return;
+            }
+            existing.name = displayName;
+            userProfileDao.update(existing);
         });
     }
 }

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Widget.Sierra.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusBottomEnd">@dimen/radius_lg</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/radius_lg</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/radius_lg</item>
+        <item name="boxCornerRadiusTopStart">@dimen/radius_lg</item>
+        <item name="boxBackgroundColor">@color/surface_card</item>
+        <item name="boxStrokeColor">@color/input_box_stroke</item>
+        <item name="hintTextColor">@color/input_hint_text</item>
+    </style>
+
+    <style name="Widget.Sierra.TextInputEditText" parent="Widget.Material3.TextInputEditText.OutlinedBox">
+        <item name="android:textColor">@color/text_light</item>
+        <item name="android:textColorHint">@color/hint_text</item>
+        <item name="android:textSize">@dimen/text_md</item>
+    </style>
+
+    <style name="Widget.Sierra.NotNowButton" parent="Widget.Material3.Button">
+        <item name="android:textColor">@color/btn_not_now_text</item>
+        <item name="backgroundTint">@color/primary_light_strong</item>
+        <item name="cornerRadius">@dimen/radius_lg</item>
+    </style>
+</resources>

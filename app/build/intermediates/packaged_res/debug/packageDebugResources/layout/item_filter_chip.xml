@@ -3,13 +3,15 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/chip_container"
     android:layout_width="wrap_content"
-    android:layout_height="40dp"
-    android:layout_marginEnd="10dp"
+    android:layout_height="wrap_content"
+    android:minHeight="40dp"
+    android:layout_marginEnd="8dp"
     android:background="@drawable/bg_chip_unselected"
     android:clickable="true"
     android:focusable="true"
     android:gravity="center_vertical"
-    android:paddingHorizontal="16dp">
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="9dp">
 
     <ImageView
         android:id="@+id/chip_icon"

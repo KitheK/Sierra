@@ -13,9 +13,9 @@
 
     <fragment
         android:id="@+id/navigation_routes"
-        android:name="com.example.sierra.RoutesFragment"
-        android:label="Routes"
-        tools:layout="@layout/fragment_routes" />
+        android:name="com.example.sierra.MyRoutesFragment"
+        android:label="My Routes"
+        tools:layout="@layout/fragment_my_routes" />
 
     <fragment
         android:id="@+id/navigation_record"

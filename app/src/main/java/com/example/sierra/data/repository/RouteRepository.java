@@ -1,20 +1,34 @@
 package com.example.sierra.data.repository;
 
 import android.app.Application;
+import android.util.Log;
+import android.os.Handler;
+import android.os.Looper;
+
+import androidx.annotation.Nullable;
 import androidx.lifecycle.LiveData;
+import com.example.sierra.auth.AuthManager;
 import com.example.sierra.data.AppDatabase;
 import com.example.sierra.data.dao.RouteDao;
+import com.example.sierra.data.converter.Converters;
 import com.example.sierra.data.entity.RouteEntity;
+import com.example.sierra.model.TilesetRouteItem;
+import com.example.sierra.util.RouteTagHelper;
+import com.example.sierra.util.TilesetGeometryConverter;
+
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class RouteRepository {
+    private static final String TAG = "RouteRepository";
 
+    private final Application application;
     private final RouteDao routeDao;
     private final ExecutorService executor;
 
     public RouteRepository(Application application) {
+        this.application = application;
         AppDatabase db = AppDatabase.getInstance(application);
         routeDao = db.routeDao();
         executor = Executors.newSingleThreadExecutor();
@@ -24,8 +38,24 @@ public class RouteRepository {
         return routeDao.getAllRoutes();
     }
 
+    public LiveData<List<RouteEntity>> getRoutesByCreator(String userId) {
+        return routeDao.getRoutesByCreator(userId);
+    }
+
     public LiveData<List<RouteEntity>> getPublishedRoutes() {
         return routeDao.getPublishedRoutes();
+    }
+
+    public LiveData<List<RouteEntity>> getCreatedRoutes(String userId, String userName) {
+        return routeDao.getCreatedRoutes(userId, userName);
+    }
+
+    public LiveData<List<RouteEntity>> getMyRoutes(String userId, String userName) {
+        return routeDao.getMyRoutes(userId, userName);
+    }
+
+    public LiveData<List<String>> getSavedDiscoverySourceIds() {
+        return routeDao.getSavedDiscoverySourceIds();
     }
 
     public LiveData<List<RouteEntity>> getDraftRoutes() {
@@ -57,6 +87,78 @@ public class RouteRepository {
 
     public void delete(RouteEntity route) {
         executor.execute(() -> routeDao.delete(route));
+    }
+
+    /** Persist or remove a Discovery route when the user toggles ♥. */
+    public void setDiscoveryRouteSaved(TilesetRouteItem route, boolean saved) {
+        if (route == null || route.id == null) {
+            Log.w(TAG, "setDiscoveryRouteSaved skipped: null route or id");
+            return;
+        }
+        executor.execute(() -> {
+            try {
+                if (saved) {
+                    RouteEntity existing = routeDao.getByDiscoverySourceIdSync(route.id);
+                    long now = System.currentTimeMillis();
+                    if (existing != null) {
+                        existing.userSaved = true;
+                        existing.updatedAt = now;
+                        routeDao.update(existing);
+                        Log.i(TAG, "Updated saved discovery route id=" + route.id + " dbId=" + existing.id);
+                        return;
+                    }
+                    RouteEntity e = new RouteEntity();
+                AuthManager auth = AuthManager.getInstance(application);
+                    e.name = route.name != null ? route.name : "Route";
+                    e.description = route.description != null ? route.description : "";
+                    e.difficulty = route.difficulty != null ? route.difficulty : "Moderate";
+                    e.activityType = route.activityType != null ? route.activityType : "Hiking";
+                    e.distanceMeters = route.distanceMeters;
+                    e.estimatedTimeMinutes = route.estimatedMinutes;
+                    e.elevationGainMeters = route.elevationGainMeters != null ? route.elevationGainMeters : 0;
+                    e.polylineJson = TilesetGeometryConverter.toPolylineJson(route.geometryGeoJson);
+                    double[] ll = new double[2];
+                    TilesetGeometryConverter.startLatLng(route.geometryGeoJson, ll);
+                    e.startLat = ll[0];
+                    e.startLng = ll[1];
+                    e.locationName = "Saved from Discovery";
+                    e.rating = route.rating;
+                    e.ratingCount = 0;
+                    e.isDraft = false;
+                    e.isPublished = false;
+                e.creatorName = auth.getCurrentUserName();
+                e.creatorUserId = auth.getCurrentUserId();
+                    e.discoverySourceId = route.id;
+                    e.userSaved = true;
+                    e.createdAt = now;
+                    e.updatedAt = now;
+                    e.tagsJson = Converters.fromStringList(RouteTagHelper.deriveTagsForTileset(route));
+                    long insertedId = routeDao.insert(e);
+                    Log.i(TAG, "Inserted saved discovery route id=" + route.id + " dbId=" + insertedId);
+                } else {
+                    routeDao.deleteByDiscoverySourceId(route.id);
+                    Log.i(TAG, "Deleted saved discovery route id=" + route.id);
+                }
+            } catch (Exception ex) {
+                Log.e(TAG, "setDiscoveryRouteSaved failed for id=" + route.id + " saved=" + saved, ex);
+            }
+        });
+    }
+
+    public interface DiscoverySavedCallback {
+        void onResult(boolean saved);
+    }
+
+    /** Whether this discovery / curated source id is already saved under Profile → My Routes. */
+    public void isDiscoverySourceSaved(@Nullable String sourceId, DiscoverySavedCallback callback) {
+        if (sourceId == null || sourceId.isEmpty() || callback == null) {
+            return;
+        }
+        executor.execute(() -> {
+            RouteEntity e = routeDao.getByDiscoverySourceIdSync(sourceId);
+            boolean saved = e != null;
+            new Handler(Looper.getMainLooper()).post(() -> callback.onResult(saved));
+        });
     }
 
     public void seedSampleData() {

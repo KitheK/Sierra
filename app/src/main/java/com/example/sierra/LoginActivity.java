@@ -7,6 +7,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.sierra.auth.AuthManager;
+import com.example.sierra.data.repository.UserRepository;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
@@ -24,6 +25,7 @@ public class LoginActivity extends AppCompatActivity {
     private TextView tvSubtitle;
     private TextView tvSwitchPrompt;
     private TextView btnSwitch;
+    private UserRepository userRepository;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,6 +33,7 @@ public class LoginActivity extends AppCompatActivity {
         setContentView(R.layout.activity_login);
 
         authManager = AuthManager.getInstance(this);
+        userRepository = new UserRepository(getApplication());
 
         etEmail = findViewById(R.id.et_email);
         etPassword = findViewById(R.id.et_password);
@@ -95,6 +98,7 @@ public class LoginActivity extends AppCompatActivity {
         AuthManager.AuthCallback callback = new AuthManager.AuthCallback() {
             @Override
             public void onSuccess() {
+                userRepository.syncIdentity(authManager.getCurrentUserName());
                 if (isLoginMode) {
                     navigateToMain();
                 } else {

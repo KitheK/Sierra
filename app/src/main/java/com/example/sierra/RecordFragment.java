@@ -33,6 +33,8 @@ import com.example.sierra.service.TrackingService;
 import com.example.sierra.util.LatLng;
 import com.example.sierra.util.LocationHelper;
 import com.example.sierra.util.MapboxHelper;
+
+import java.util.Locale;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.mapbox.maps.MapView;
 
@@ -315,13 +317,15 @@ public class RecordFragment extends Fragment {
 
     private void updateUI(long elapsedMs, double distanceMeters, double paceMinPerKm) {
         if (tvDuration != null) tvDuration.setText(LocationHelper.formatDuration(elapsedMs));
-        if (tvDistance != null) tvDistance.setText(String.format("%.2f", distanceMeters / 1609.34));
+        if (tvDistance != null) {
+            tvDistance.setText(String.format(Locale.US, "%.2f km", distanceMeters / 1000.0));
+        }
         if (tvPace != null) tvPace.setText(LocationHelper.formatPace(paceMinPerKm));
     }
 
     private void resetStats() {
         if (tvDuration != null) tvDuration.setText("00:00:00");
-        if (tvDistance != null) tvDistance.setText("0.00");
+        if (tvDistance != null) tvDistance.setText("0.00 km");
         if (tvPace != null) tvPace.setText("0'00\"");
     }
 

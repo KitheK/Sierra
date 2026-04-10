@@ -17,6 +17,10 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28" />
@@ -42,6 +46,7 @@
     <uses-permission android:name="com.example.sierra.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
 
     <application
+        android:name="com.example.sierra.SierraApplication"
         android:allowBackup="true"
         android:appComponentFactory="androidx.core.app.CoreComponentFactory"
         android:debuggable="true"
@@ -50,7 +55,6 @@
         android:label="@string/app_name"
         android:roundIcon="@drawable/ic_launcher_base"
         android:supportsRtl="true"
-        android:testOnly="true"
         android:theme="@style/Theme.Sierra"
         android:usesCleartextTraffic="true" >
         <activity
@@ -83,6 +87,33 @@
             android:exported="false" />
         <activity
             android:name="com.example.sierra.RecordingActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.example.sierra.ScrapbookActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.example.sierra.SettingsActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.example.sierra.EditProfileActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.example.sierra.UpcomingHikeDetailsActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.example.sierra.AddActivityPhotoActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.example.sierra.UpcomingEventsActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.example.sierra.AllRoutesActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.example.sierra.TilesetDiscoveryRoutesActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.example.sierra.AllGroupsActivity"
             android:exported="false" />
 
         <service

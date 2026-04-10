@@ -30,7 +30,6 @@
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="40dp"
                 android:background="@drawable/bg_icon_rounded"
-                android:backgroundTint="@color/white"
                 android:elevation="4dp"
                 app:layout_collapseMode="pin">
 
@@ -46,12 +45,13 @@
 
             <!-- Pin controls -->
             <com.google.android.material.card.MaterialCardView
+                android:id="@+id/pin_controls_card"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="bottom|end"
                 android:layout_marginEnd="16dp"
                 android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="@color/white"
+                app:cardBackgroundColor="@color/surface_card"
                 app:cardCornerRadius="14dp"
                 app:cardElevation="4dp"
                 app:strokeWidth="0dp">
@@ -229,7 +229,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    app:cardBackgroundColor="@color/white"
+                    app:cardBackgroundColor="@color/surface_card"
                     app:cardCornerRadius="14dp"
                     app:cardElevation="1dp"
                     app:strokeWidth="0dp">
@@ -273,7 +273,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="6dp"
                     android:layout_weight="1"
-                    app:cardBackgroundColor="@color/white"
+                    app:cardBackgroundColor="@color/surface_card"
                     app:cardCornerRadius="14dp"
                     app:cardElevation="1dp"
                     app:strokeWidth="0dp">
@@ -296,7 +296,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
-                            android:text="240 ft"
+                            android:text="73 m"
                             android:textColor="@color/text_light"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -317,7 +317,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    app:cardBackgroundColor="@color/white"
+                    app:cardBackgroundColor="@color/surface_card"
                     app:cardCornerRadius="14dp"
                     app:cardElevation="1dp"
                     app:strokeWidth="0dp">
@@ -355,6 +355,32 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_tags_section_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Tags"
+                android:textColor="@color/text_light"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <HorizontalScrollView
+                android:id="@+id/hsv_route_tags"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:scrollbars="none"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/ll_route_tags"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
 
             <!-- About this trail section -->
             <TextView
@@ -421,7 +447,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:background="@color/white"
+        android:background="@color/surface_card"
         android:elevation="8dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"

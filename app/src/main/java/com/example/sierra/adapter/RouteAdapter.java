@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.sierra.R;
 import com.example.sierra.data.entity.RouteEntity;
+import com.example.sierra.util.DistanceFormat;
 
 public class RouteAdapter extends ListAdapter<RouteEntity, RouteAdapter.ViewHolder> {
 
@@ -87,7 +88,7 @@ public class RouteAdapter extends ListAdapter<RouteEntity, RouteAdapter.ViewHold
             tvName.setText(route.name != null ? route.name : "Untitled");
             tvDescription.setText(route.description != null && !route.description.isEmpty()
                     ? route.description : route.locationName != null ? route.locationName : "No description");
-            tvDistance.setText(String.format("%.1f mi", route.distanceMeters / 1609.34));
+            tvDistance.setText(DistanceFormat.formatKm(route.distanceMeters));
             tvDifficulty.setText(route.difficulty != null ? route.difficulty : "Moderate");
 
             int hours = route.estimatedTimeMinutes / 60;
@@ -99,7 +100,11 @@ public class RouteAdapter extends ListAdapter<RouteEntity, RouteAdapter.ViewHold
             }
 
             if (tvStatus != null) {
-                if (route.isPublished) {
+                if (route.userSaved && route.discoverySourceId != null && !route.discoverySourceId.isEmpty()) {
+                    tvStatus.setText("Saved");
+                    tvStatus.setBackgroundResource(R.drawable.bg_difficulty_badge);
+                    tvStatus.setTextColor(itemView.getContext().getResources().getColor(R.color.primary));
+                } else if (route.isPublished) {
                     tvStatus.setText("Published");
                     tvStatus.setBackgroundResource(R.drawable.bg_difficulty_badge);
                     tvStatus.setTextColor(itemView.getContext().getResources().getColor(R.color.primary));

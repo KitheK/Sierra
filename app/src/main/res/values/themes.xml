@@ -1,16 +1,17 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Theme.Sierra" parent="Theme.Material3.Light.NoActionBar">
-        <!-- Primary brand color. -->
+    <style name="Theme.Sierra" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primary</item>
         <item name="colorOnPrimary">@color/white</item>
-        <!-- Secondary brand color. -->
         <item name="colorSecondary">@color/primary_light</item>
         <item name="colorOnSecondary">@color/primary</item>
-        <!-- Status bar color. -->
+        <item name="colorSurface">@color/surface_card</item>
+        <item name="colorOnSurface">@color/text_light</item>
+        <item name="colorSurfaceVariant">@color/surface_elevated</item>
+        <item name="android:colorBackground">@color/background_light</item>
         <item name="android:statusBarColor">@color/background_light</item>
+        <item name="android:navigationBarColor">@color/background_light</item>
         <item name="android:windowLightStatusBar">true</item>
-        <!-- Customize your theme here. -->
+        <item name="android:windowLightNavigationBar">true</item>
         <item name="android:windowBackground">@color/background_light</item>
     </style>
 
@@ -18,13 +19,14 @@
         <item name="cornerSize">50%</item>
     </style>
 
+    <!-- Explicit dark-only theme kept for reference / future use -->
     <style name="Theme.Sierra.Dark" parent="Theme.Material3.Dark.NoActionBar">
         <item name="colorPrimary">@color/primary</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorSecondary">@color/primary_light</item>
         <item name="colorOnSecondary">@color/primary</item>
-        <item name="android:statusBarColor">@color/background_dark</item>
+        <item name="android:statusBarColor">@color/background_light</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowBackground">@color/background_dark</item>
+        <item name="android:windowBackground">@color/background_light</item>
     </style>
 </resources>

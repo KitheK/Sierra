@@ -1,16 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Sierra" parent="Theme.Material3.Dark.NoActionBar">
-        
+    <color name="app_bar_scrim">#CC121812</color>
+    <color name="avatar_placeholder_bg">#2A332C</color>
+    <color name="background_light">#121812</color>
+    <color name="banner_scrim">#332C5926</color>
+    <color name="hint_text">#9CA89A</color>
+    <color name="map_stat_label">#99B8C4B0</color>
+    <color name="map_stat_scrim">#CC1C261F</color>
+    <color name="outline_default">#5C6E5A</color>
+    <color name="outline_focused">#9BC495</color>
+    <color name="primary_light">#243226</color>
+    <color name="primary_light_strong">#2F3D32</color>
+    <color name="route_card_stroke">#2A3A28</color>
+    <color name="route_preview_bg">#252F28</color>
+    <color name="slate_200">#334033</color>
+    <color name="slate_400">#cbd5e1</color>
+    <color name="slate_500">#94a3b8</color>
+    <color name="surface_card">#1C261F</color>
+    <color name="surface_elevated">#232E27</color>
+    <color name="surface_icon_circle">#2A332C</color>
+    <color name="text_light">#EEF4EC</color>
+    <style name="Theme.Sierra" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primary</item>
         <item name="colorOnPrimary">@color/white</item>
-        
         <item name="colorSecondary">@color/primary_light</item>
-        <item name="colorOnSecondary">@color/primary</item>
-        
-        <item name="android:statusBarColor">@color/background_dark</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSurface">@color/surface_card</item>
+        <item name="colorOnSurface">@color/text_light</item>
+        <item name="colorSurfaceVariant">@color/surface_elevated</item>
+        <item name="android:colorBackground">@color/background_light</item>
+        <item name="android:statusBarColor">@color/background_light</item>
+        <item name="android:navigationBarColor">@color/background_light</item>
         <item name="android:windowLightStatusBar">false</item>
-        
-        <item name="android:windowBackground">@color/background_dark</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowBackground">@color/background_light</item>
     </style>
 </resources>

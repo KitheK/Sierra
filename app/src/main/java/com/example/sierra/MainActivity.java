@@ -11,6 +11,7 @@ import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.NavigationUI;
 
+import com.example.sierra.auth.AuthManager;
 import com.example.sierra.data.repository.RouteRepository;
 import com.example.sierra.data.repository.UserRepository;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -27,6 +28,7 @@ public class MainActivity extends AppCompatActivity {
 
         UserRepository userRepository = new UserRepository(getApplication());
         userRepository.ensureDefaultProfile();
+        userRepository.syncIdentity(AuthManager.getInstance(this).getCurrentUserName());
 
         RouteRepository routeRepository = new RouteRepository(getApplication());
         routeRepository.seedSampleData();
@@ -48,6 +50,11 @@ public class MainActivity extends AppCompatActivity {
         permissionsList.add(Manifest.permission.ACCESS_FINE_LOCATION);
         permissionsList.add(Manifest.permission.ACCESS_COARSE_LOCATION);
         permissionsList.add(Manifest.permission.RECORD_AUDIO);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            permissionsList.add(Manifest.permission.READ_MEDIA_IMAGES);
+        } else {
+            permissionsList.add(Manifest.permission.READ_EXTERNAL_STORAGE);
+        }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             permissionsList.add(Manifest.permission.POST_NOTIFICATIONS);
