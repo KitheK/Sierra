@@ -1,0 +1,35 @@
+# Local environment and secrets
+.env
+.env.local
+.env.*.local
+
+# Firebase — use google-services.json from Firebase Console (see app/google-services.json.example)
+app/google-services.json
+
+# Android / Gradle
+*.iml
+.gradle/
+local.properties
+**/build/
+**/captures/
+.externalNativeBuild/
+.cxx/
+
+# Android Studio / IntelliJ
+.idea/
+*.hprof
+*.log
+
+# Keystores (never commit signing keys)
+*.jks
+*.keystore
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output

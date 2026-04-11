@@ -1,3 +1,5 @@
+import java.util.Properties
+
 pluginManagement {
     repositories {
         google()
@@ -5,6 +7,48 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
+
+def loadDotEnv = { File rootDir ->
+    Properties p = new Properties()
+    File envFile = new File(rootDir, ".env")
+    if (!envFile.exists()) {
+        return p
+    }
+    envFile.eachLine { String rawLine ->
+        String line = rawLine.trim()
+        if (line.isEmpty() || line.startsWith("#")) {
+            return
+        }
+        int idx = line.indexOf('=')
+        if (idx <= 0) {
+            return
+        }
+        String key = line.substring(0, idx).trim()
+        String val = line.substring(idx + 1).trim()
+        if (val.length() >= 2) {
+            if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+                val = val.substring(1, val.length() - 1)
+            }
+        }
+        p.setProperty(key, val)
+    }
+    return p
+}
+
+def dotEnv = loadDotEnv(rootDir)
+gradle.ext.dotEnv = dotEnv
+
+def gradleProps = new Properties()
+def gradlePropsFile = new File(rootDir, "gradle.properties")
+if (gradlePropsFile.exists()) {
+    gradlePropsFile.withInputStream { gradleProps.load(it) }
+}
+
+def mapboxDownloadsToken = dotEnv.getProperty("MAPBOX_DOWNLOADS_TOKEN")
+        ?: System.getenv("MAPBOX_DOWNLOADS_TOKEN")
+        ?: gradleProps.getProperty("MAPBOX_DOWNLOADS_TOKEN")
+        ?: ""
+
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
@@ -12,6 +56,13 @@ dependencyResolutionManagement {
         mavenCentral()
         maven {
             url = uri("https://api.mapbox.com/downloads/v2/releases/maven")
+            credentials {
+                username = "mapbox"
+                password = mapboxDownloadsToken
+            }
+            authentication {
+                basic(org.gradle.authentication.http.BasicAuthentication)
+            }
         }
     }
 }

@@ -4,6 +4,16 @@ plugins {
     id 'androidx.navigation.safeargs'
 }
 
+def dotEnvProps = new Properties()
+def gradleExt = project.gradle.ext
+if (gradleExt.has('dotEnv') && gradleExt.get('dotEnv') instanceof Properties) {
+    dotEnvProps = gradleExt.get('dotEnv') as Properties
+}
+def mapboxPublicToken = dotEnvProps.getProperty('MAPBOX_ACCESS_TOKEN', '') ?: ''
+if (!mapboxPublicToken && project.hasProperty('MAPBOX_ACCESS_TOKEN')) {
+    mapboxPublicToken = project.findProperty('MAPBOX_ACCESS_TOKEN') as String ?: ''
+}
+
 android {
     namespace = 'com.example.sierra'
     compileSdk = 34
@@ -16,6 +26,9 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Mapbox public token: set MAPBOX_ACCESS_TOKEN in root .env (see .env.example)
+        resValue "string", "mapbox_access_token", mapboxPublicToken
     }
     packaging {
         jniLibs {
