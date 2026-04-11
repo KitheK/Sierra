@@ -1,178 +1,174 @@
 [
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\activity_all_routes.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\activity_all_routes.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/item_group_add.xml",
+        "source": "com.example.sierra.app-main-69:/layout/item_group_add.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\bottom_sheet_route_details.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\bottom_sheet_route_details.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/fragment_record.xml",
+        "source": "com.example.sierra.app-main-69:/layout/fragment_record.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\fragment_my_routes.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\fragment_my_routes.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/item_event.xml",
+        "source": "com.example.sierra.app-main-69:/layout/item_event.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\item_filter_chip.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_filter_chip.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/activity_create_route.xml",
+        "source": "com.example.sierra.app-main-69:/layout/activity_create_route.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\item_trending_route.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_trending_route.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/item_setting.xml",
+        "source": "com.example.sierra.app-main-69:/layout/item_setting.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\activity_welcome.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\activity_welcome.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/item_route.xml",
+        "source": "com.example.sierra.app-main-69:/layout/item_route.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\item_group_add.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_group_add.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/activity_upcoming_hike_details.xml",
+        "source": "com.example.sierra.app-main-69:/layout/activity_upcoming_hike_details.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\activity_location_permission.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\activity_location_permission.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/item_interest.xml",
+        "source": "com.example.sierra.app-main-69:/layout/item_interest.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\fragment_community.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\fragment_community.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/activity_edit_profile.xml",
+        "source": "com.example.sierra.app-main-69:/layout/activity_edit_profile.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\item_event_carousel.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_event_carousel.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/activity_add_activity_photo.xml",
+        "source": "com.example.sierra.app-main-69:/layout/activity_add_activity_photo.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\fragment_profile.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\fragment_profile.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/activity_upcoming_events.xml",
+        "source": "com.example.sierra.app-main-69:/layout/activity_upcoming_events.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\item_route_carousel.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_route_carousel.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/item_activity.xml",
+        "source": "com.example.sierra.app-main-69:/layout/item_activity.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\fragment_record.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\fragment_record.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/activity_recording.xml",
+        "source": "com.example.sierra.app-main-69:/layout/activity_recording.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\item_featured_route.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_featured_route.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/activity_interests.xml",
+        "source": "com.example.sierra.app-main-69:/layout/activity_interests.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\fragment_settings.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\fragment_settings.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/item_achievement.xml",
+        "source": "com.example.sierra.app-main-69:/layout/item_achievement.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\activity_main.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\activity_main.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/item_group.xml",
+        "source": "com.example.sierra.app-main-69:/layout/item_group.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\item_event.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_event.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/item_trending_route.xml",
+        "source": "com.example.sierra.app-main-69:/layout/item_trending_route.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\item_achievement.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_achievement.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/item_route_carousel.xml",
+        "source": "com.example.sierra.app-main-69:/layout/item_route_carousel.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\item_group.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_group.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/activity_all_routes.xml",
+        "source": "com.example.sierra.app-main-69:/layout/activity_all_routes.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\activity_settings.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\activity_settings.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/fragment_profile.xml",
+        "source": "com.example.sierra.app-main-69:/layout/fragment_profile.xml"
     },
     {
         "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/fragment_home.xml",
         "source": "com.example.sierra.app-main-69:/layout/fragment_home.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\activity_edit_profile.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\activity_edit_profile.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/activity_scrapbook.xml",
+        "source": "com.example.sierra.app-main-69:/layout/activity_scrapbook.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\item_live_user.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_live_user.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/item_event_carousel.xml",
+        "source": "com.example.sierra.app-main-69:/layout/item_event_carousel.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\activity_login.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\activity_login.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/bottom_sheet_route_details.xml",
+        "source": "com.example.sierra.app-main-69:/layout/bottom_sheet_route_details.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\activity_interests.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\activity_interests.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/activity_route_details.xml",
+        "source": "com.example.sierra.app-main-69:/layout/activity_route_details.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\item_activity.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_activity.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/item_curated_route.xml",
+        "source": "com.example.sierra.app-main-69:/layout/item_curated_route.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\activity_create_route.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\activity_create_route.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/item_live_user.xml",
+        "source": "com.example.sierra.app-main-69:/layout/item_live_user.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\item_feed_post.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_feed_post.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/item_featured_route.xml",
+        "source": "com.example.sierra.app-main-69:/layout/item_featured_route.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\item_route.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_route.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/activity_location_permission.xml",
+        "source": "com.example.sierra.app-main-69:/layout/activity_location_permission.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\activity_upcoming_events.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\activity_upcoming_events.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/fragment_my_routes.xml",
+        "source": "com.example.sierra.app-main-69:/layout/fragment_my_routes.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\activity_add_activity_photo.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\activity_add_activity_photo.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/item_filter_chip.xml",
+        "source": "com.example.sierra.app-main-69:/layout/item_filter_chip.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\activity_recording.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\activity_recording.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/activity_all_groups.xml",
+        "source": "com.example.sierra.app-main-69:/layout/activity_all_groups.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\item_interest.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_interest.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/fragment_community.xml",
+        "source": "com.example.sierra.app-main-69:/layout/fragment_community.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\activity_route_details.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\activity_route_details.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/item_stat.xml",
+        "source": "com.example.sierra.app-main-69:/layout/item_stat.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\fragment_routes.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\fragment_routes.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/activity_settings.xml",
+        "source": "com.example.sierra.app-main-69:/layout/activity_settings.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\fragment_home.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\fragment_home.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/activity_welcome.xml",
+        "source": "com.example.sierra.app-main-69:/layout/activity_welcome.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\item_setting.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_setting.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/fragment_routes.xml",
+        "source": "com.example.sierra.app-main-69:/layout/fragment_routes.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\item_activity_scrapbook.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_activity_scrapbook.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/fragment_settings.xml",
+        "source": "com.example.sierra.app-main-69:/layout/fragment_settings.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\item_stat.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_stat.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/item_scrapbook_entry.xml",
+        "source": "com.example.sierra.app-main-69:/layout/item_scrapbook_entry.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\activity_scrapbook.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\activity_scrapbook.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/activity_login.xml",
+        "source": "com.example.sierra.app-main-69:/layout/activity_login.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\item_curated_route.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_curated_route.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/activity_main.xml",
+        "source": "com.example.sierra.app-main-69:/layout/activity_main.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\activity_all_groups.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\activity_all_groups.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/item_activity_scrapbook.xml",
+        "source": "com.example.sierra.app-main-69:/layout/item_activity_scrapbook.xml"
     },
     {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\activity_upcoming_hike_details.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\activity_upcoming_hike_details.xml"
-    },
-    {
-        "merged": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-mergeDebugResources-66:\\layout\\item_scrapbook_entry.xml",
-        "source": "C:\\Users\\USER\\.gradle\\daemon\\8.6\\com.example.sierra.app-main-69:\\layout\\item_scrapbook_entry.xml"
+        "merged": "com.example.sierra.app-mergeDebugResources-66:/layout/item_feed_post.xml",
+        "source": "com.example.sierra.app-main-69:/layout/item_feed_post.xml"
     }
 ]

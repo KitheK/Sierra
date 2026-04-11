@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:ns1="http://schemas.android.com/tools">
+<resources>
     <color name="app_bar_scrim">#CCFFFFFF</color>
     <color name="avatar_placeholder_bg">#E2E8F0</color>
     <color name="background_dark">#161D15</color>
@@ -44,17 +44,17 @@
     <string name="distance_caps">DISTANCE</string>
     <string name="edit_profile">Edit Profile</string>
     <string name="elevation_caps">ELEVATION</string>
-    <string name="gcm_defaultSenderId" translatable="false">621436525641</string>
-    <string name="google_api_key" translatable="false">AIzaSyACmUHWjiq9U3684ErVeWOGHdypDTXVKjo</string>
-    <string name="google_app_id" translatable="false">1:621436525641:android:1fe6f8468473118baa3398</string>
-    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyACmUHWjiq9U3684ErVeWOGHdypDTXVKjo</string>
-    <string name="google_storage_bucket" translatable="false">sierra-92b2b.firebasestorage.app</string>
+    <string name="gcm_defaultSenderId" translatable="false">YOUR_PROJECT_NUMBER</string>
+    <string name="google_api_key" translatable="false">YOUR_FIREBASE_ANDROID_API_KEY</string>
+    <string name="google_app_id" translatable="false">1:YOUR_PROJECT_NUMBER:android:YOUR_APP_ID_SUFFIX</string>
+    <string name="google_crash_reporting_api_key" translatable="false">YOUR_FIREBASE_ANDROID_API_KEY</string>
+    <string name="google_storage_bucket" translatable="false">your-firebase-project-id.appspot.com</string>
     <string name="km">km</string>
-    <string name="mapbox_access_token" ns1:ignore="UnusedResources" translatable="false">sk.eyJ1Ijoia2l0aGUiLCJhIjoiY21ub3F6YjBxMjl0dDJwcTUzdm10MmtzdCJ9.0Cx2SbuI80uil3oAWK2yTg</string>
+    <string name="mapbox_access_token" translatable="false">pk.eyJ1IjoiYW50b255YW1lcyIsImEiOiJjbW5vM2NmMjIwZGZuMnJwZDZkZHh2bHBsIn0.KXNpQVZQbJ8UxVu9e-T_ZQ</string>
     <string name="member_since_2025">MEMBER SINCE 2025</string>
     <string name="meters_abbr">m</string>
     <string name="no_activities_yet">No activities yet</string>
-    <string name="project_id" translatable="false">sierra-92b2b</string>
+    <string name="project_id" translatable="false">your-firebase-project-id</string>
     <string name="routes_caps">ROUTES</string>
     <string name="save_route">Save route</string>
     <string name="settings">Settings</string>
